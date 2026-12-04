@@ -5,7 +5,7 @@
   const burger = document.getElementById("burger");
   const mobileNav = document.getElementById("mobileNav");
   const yearEl = document.getElementById("year");
-  const PHONE = "2348035734487";
+  const PHONE = "2348025239338";
   const EMAIL = "nwogucynthia24@gmail.com";
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();

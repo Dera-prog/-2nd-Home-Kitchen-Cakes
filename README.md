@@ -29,8 +29,8 @@ The site has eight pages. The home page is an overview; the primary navigation o
 | Page | File | Content |
 | --- | --- | --- |
 | Home | `index.html` | Hero with quick stats, about summary, six services, menu summary, packages, frozen meals, capacity and commitment, quote panel and contact details |
-| Services | `services.html` | The six services in detail: who each suits, what is planned (headcount, menu, portions, delivery, budget) and a link to the planner |
-| Menu | `menu.html` | Full menu — breakfast, lunch packages, Nigerian cuisine, dinner, small chops, pastries, cakes and desserts — with the printed menu lightbox |
+| Services | `services.html` | The six services in detail: who each suits, what is planned (headcount, menu, portions, delivery, budget), a cakes/small chops/meat pie delivery note and a link to the planner |
+| Menu | `menu.html` | Full menu — breakfast, lunch packages, Nigerian cuisine, dinner, small chops, pastries, cakes and desserts — a photo gallery of small chops boxes, platters and celebration cakes, plus the printed menu lightbox |
 | Packages | `packages.html` | Five sample corporate packages, plus the six inputs that shape every quotation |
 | Frozen meals | `frozen-meals.html` | Portioned ready-to-heat meals, who they suit, and how ordering and storage guidance work |
 | About | `about.html` | Company story and philosophy, capacity and coverage, service commitment and the CAC registration card |
@@ -76,6 +76,9 @@ Every page begins with a skip-to-content link. A floating WhatsApp button appear
 │           ├── corporate-meals.jpg   # 1200×900  — about section
 │           ├── frozen-meals.jpg      # 900×900   — frozen meals band
 │           ├── menu-card.jpg         # 1100×1650 — printed menu (card + lightbox)
+│           ├── small-chops-box.jpg   # 633×625   — menu page gallery
+│           ├── small-chops-platter.jpg # 502×617 — menu page gallery
+│           ├── celebration-cake.jpg  # 489×611   — menu page gallery
 │           └── og-image.jpg          # 1200×630  — social sharing card
 ├── .github/workflows/pages.yml   # GitHub Pages deployment
 ├── .gitignore                    # ignores Qoder preview descriptor, .vercel, OS files
@@ -126,7 +129,7 @@ Change these **together**, or the site will show inconsistent information:
 Find them all at once with:
 
 ```bash
-grep -rn "8035734487\|nwogucynthia24\|Akindele" web/
+grep -rn "8025239338\|nwogucynthia24\|Akindele" web/
 ```
 
 ### Brand and design tokens
@@ -238,7 +241,7 @@ Update this README and the site if the company supplies those details.
 
 **2nd Home Kitchen & Cakes**
 7 Akindele Coker Street, off Liasu Road, Egbe-Ikotun, Alimosho, Lagos State, Nigeria
-+234 803 573 4487 · nwogucynthia24@gmail.com
++234 802 523 9338 · nwogucynthia24@gmail.com
 Chief Executive: Nwogu Cynthia · CAC 8021855
 
 The site, imagery and written content are the property of the business and are published here for 2nd Home Kitchen & Cakes.
