@@ -16,6 +16,16 @@ web/                     the published site (this folder is what gets hosted)
 .github/workflows/       GitHub Pages deployment
 ```
 
+## Deployments
+
+| Environment | URL | Source |
+| --- | --- | --- |
+| Production (Vercel) | https://2nd-home-kitchen-cakes.vercel.app | push to `main` |
+| Staging (Vercel preview) | created per push to `staging` | push to `staging` |
+| GitHub Pages | https://dera-prog.github.io/-2nd-Home-Kitchen-Cakes/ | push to `main` |
+
+Vercel builds the `web` directory of this repo; there is no build command.
+
 ## Run locally
 
 ```bash
