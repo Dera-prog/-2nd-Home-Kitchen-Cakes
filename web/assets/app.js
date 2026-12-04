@@ -63,6 +63,16 @@
     });
   }
 
+  /* Keep the chat button clear of the quote form */
+  const quoteSec = document.getElementById("quote");
+  const fab = document.querySelector(".fab");
+  if (quoteSec && fab && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([e]) => fab.classList.toggle("is-hidden", e.isIntersecting),
+      { threshold: 0.12 }
+    ).observe(quoteSec);
+  }
+
   /* Quote form -> WhatsApp or email */
   const form = document.getElementById("quoteForm");
   if (!form) return;
@@ -94,6 +104,7 @@
     [fields.name, fields.phone].forEach((el) => {
       const bad = !el.value.trim();
       el.classList.toggle("is-bad", bad);
+      el.setAttribute("aria-invalid", String(bad));
       if (bad && !firstBad) {
         firstBad = el;
         reason = "Please add your name and a phone number so we can reply.";
@@ -102,12 +113,14 @@
     if (fields.email.value.trim()) {
       const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim());
       fields.email.classList.toggle("is-bad", !ok);
+      fields.email.setAttribute("aria-invalid", String(!ok));
       if (!ok && !firstBad) {
         firstBad = fields.email;
         reason = "That email address doesn't look right. Please check it, or leave it blank.";
       }
     } else {
       fields.email.classList.remove("is-bad");
+      fields.email.setAttribute("aria-invalid", "false");
     }
     if (firstBad) {
       statusEl.textContent = reason;
@@ -157,6 +170,7 @@
   form.addEventListener("input", (e) => {
     if (e.target.classList.contains("is-bad") && e.target.value.trim()) {
       e.target.classList.remove("is-bad");
+      e.target.setAttribute("aria-invalid", "false");
     }
   });
 })();
