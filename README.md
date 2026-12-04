@@ -89,6 +89,10 @@ Every page begins with a skip-to-content link. A floating WhatsApp button appear
 │           ├── corporate-meals.jpg   # 1200×900  — about section
 │           ├── frozen-meals.jpg      # 900×900   — frozen meals band
 │           ├── menu-card.jpg         # 1100×1650 — printed menu (card + lightbox)
+│           ├── fried-rice.jpg         # 1127×637 — menu page gallery
+│           ├── pepper-soup.jpg        # 946×612  — menu page gallery
+│           ├── chicken-wrap.jpg       # 420×580  — menu page gallery
+│           ├── birthday-cake.jpg      # 468×637  — menu page gallery
 │           ├── small-chops-box.jpg   # 633×625   — menu page gallery
 │           ├── small-chops-platter.jpg # 502×617 — menu page gallery
 │           ├── celebration-cake.jpg  # 489×611   — menu page gallery
