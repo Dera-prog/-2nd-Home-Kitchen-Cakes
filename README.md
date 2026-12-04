@@ -1,6 +1,6 @@
 # 2nd Home Kitchen & Cakes — website
 
-Marketing site for **2nd Home Kitchen & Cakes**, a Lagos-based catering and food services business. The site presents the company's services, full menu, sample corporate packages, prepared and frozen meal options, operating capacity and CAC registration. A dedicated menu-planner page collects the visitor's brief and hands it off to WhatsApp or email.
+Marketing site for **2nd Home Kitchen & Cakes**, a Lagos-based catering and food services business. The site presents the company's services, full menu, sample corporate packages, prepared and frozen meal options, operating capacity and CAC registration. A dedicated ordering page lets customers pick dishes and quantities and send the order to the kitchen on WhatsApp, and a menu-planner page collects a catering brief and hands it off the same way.
 
 Built from the company's corporate profile. Static HTML, CSS and JavaScript — no build step, no package manager, no JavaScript dependencies. The only external runtime assets are the Fraunces and Instrument Sans web fonts loaded from Google Fonts.
 
@@ -24,7 +24,7 @@ Repository: https://github.com/Dera-prog/2nd-Home-Kitchen-Cakes
 
 ## What's on the site
 
-The site has eight pages. The home page is an overview; the primary navigation opens a dedicated page for each area.
+The site has nine pages. The home page is an overview; the primary navigation opens a dedicated page for each area.
 
 | Page | File | Content |
 | --- | --- | --- |
@@ -36,10 +36,22 @@ The site has eight pages. The home page is an overview; the primary navigation o
 | About | `about.html` | Company story and philosophy, capacity and coverage, service commitment and the CAC registration card |
 | Contact | `contact.html` | Phone, WhatsApp, email, address with Google Maps link, chief executive, CAC card and "three details that speed up a quote" |
 | Menu planner | `quote.html` | The form visitors fill in to build and send a catering brief |
+| Order | `order.html` | Pick dishes and quantities, add delivery details, and send a formal order to the kitchen |
 
 Every page shares the same header, navigation and footer. The current page is marked with `aria-current="page"` in the navigation.
 
-Every "Plan your menu" button opens **`quote.html`**, where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
+The header button on every page except the planner reads **"Order now"** and opens **`order.html`**. There the visitor selects dishes from the full menu, sets a quantity for each, adds name, phone, delivery address and optional date, time and notes, then sends the order via WhatsApp or email:
+
+| Section | Content |
+| --- | --- |
+| Dishes | Checkbox per dish across breakfast, rice and mains, soups and swallow, dinner, small chops and pastries, cakes and desserts; each with a 1–99 quantity |
+| Delivery | Organisation or name, phone, email, address (required), date needed, preferred time |
+| Summary | Live list of selected dishes and total item count; price is confirmed by the kitchen before payment |
+| Notes | Free-text dietary needs or instructions |
+
+Each order gets a client-side reference (`2HK-YYMMDD-XXXX`) written into the message subject and body, so the kitchen can quote against it. Nothing is stored and no payment is taken on the site; the visitor presses send inside WhatsApp or their email client.
+
+The **"Plan your menu"** button on the planner itself stays on **`quote.html`**, where the visitor builds a detailed catering brief and sends it via WhatsApp or email:
 
 | Section | Content |
 | --- | --- |
@@ -67,9 +79,10 @@ Every page begins with a skip-to-content link. A floating WhatsApp button appear
 │   ├── about.html                # company story, capacity, CAC registration
 │   ├── contact.html              # direct contact details and address
 │   ├── quote.html                # menu planner page with the brief form
+│   ├── order.html                # ordering page with dish picker and quantities
 │   └── assets/
 │       ├── styles.css            # design tokens + all component styles
-│       ├── app.js                # header, nav, reveal, lightbox, quote form
+│       ├── app.js                # header, nav, reveal, lightbox, order and quote forms
 │       ├── favicon.svg           # burgundy/gold "2" mark
 │       └── img/
 │           ├── hero-portrait.jpg     # 1200×1400 — hero arch image
@@ -165,6 +178,22 @@ The form on `quote.html` (fields `qName`, `qPhone`, `qEmail`, `qService`, `qPeop
 The visitor still has to press send inside WhatsApp or their email client. The message builder is `buildMessage()` in `web/assets/app.js`; the two click handlers sit at the bottom of the same file. To switch to a real form endpoint, replace those handlers and remove the "nothing is stored" note in the form markup.
 
 The menu interests and cuisine controls are plain radio buttons and checkboxes styled as chips, so they work without JavaScript and are announced correctly by screen readers. They are added to the message automatically; adding a new chip means adding one `<label class="chip">` pair with a shared `name`.
+
+### Order form
+
+The form on `order.html` (`#orderForm`) **stores nothing, charges nothing and posts nowhere**. It has two parts:
+
+- **Dishes.** Each dish is an `.order-item` pairing a checkbox (`name="item"`, the value is the dish name sent in the message) with a `.qty` number input. The checkboxes are grouped by course in fieldsets. The quantity clamps to 1–99 and writes back to the input.
+- **Delivery.** `oName`, `oPhone` and `oAddress` are required; `oEmail` is validated only if filled; `oDate`, `oTime` and `oNotes` are optional.
+
+A live summary (`#orderSummaryList`, `#orderCount`) updates on every change. On send it:
+
+1. Validates name, phone, address, optional email and at least one selected dish.
+2. Generates an order reference, `2HK-` + date (YYMMDD) + four random characters.
+3. Composes the order message — reference, contact, address, date/time, one `• qty × dish` line per item, total item count, notes and a request to confirm availability, price and delivery.
+4. **Send order on WhatsApp** opens `https://wa.me/<PHONE>?text=<message>`; **Send order by email** opens a `mailto:` with subject `Order <ref> — 2nd Home Kitchen & Cakes`.
+
+The price is deliberately left out: the kitchen confirms the total and payment in the conversation. The order logic is an IIFE in `web/assets/app.js` placed **before** the quote block, because the quote block ends with `if (!form) return;`. To add a dish, copy one `.order-item` block inside the right fieldset and give the checkbox a unique `value`.
 
 ---
 

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Online — 2nd Home Kitchen &amp; Cakes</title>
+<meta name="description" content="Build an order from the 2nd Home Kitchen &amp; Cakes menu: choose dishes and quantities, add delivery details, and send the order to our kitchen on WhatsApp. Price and delivery are confirmed before payment.">
+<meta name="theme-color" content="#56140F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dera-prog.github.io/2nd-Home-Kitchen-Cakes/order.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2nd Home Kitchen &amp; Cakes">
+<meta property="og:url" content="https://dera-prog.github.io/2nd-Home-Kitchen-Cakes/order.html">
+<meta property="og:title" content="Order online — 2nd Home Kitchen &amp; Cakes">
+<meta property="og:description" content="Choose dishes and quantities, add delivery details and send your order to our kitchen on WhatsApp.">
+<meta property="og:image" content="https://dera-prog.github.io/2nd-Home-Kitchen-Cakes/assets/img/og-image.jpg">
+<meta property="og:image:alt" content="Trays of jollof rice, fried rice, peppered chicken and side dishes prepared for a catering order">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dera-prog.github.io/2nd-Home-Kitchen-Cakes/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="2nd Home Kitchen &amp; Cakes catering dishes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="2nd Home Kitchen and Cakes — home">
+      <span class="brand-mark" aria-hidden="true">2</span>
+      <span class="brand-text">
+        <strong>2nd Home</strong>
+        <span>Kitchen &amp; Cakes</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="services.html">Services</a>
+      <a href="menu.html">Menu</a>
+      <a href="packages.html">Packages</a>
+      <a href="frozen-meals.html">Frozen meals</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn--sm btn--solid" href="quote.html">Plan your menu</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menu</a>
+    <a href="packages.html">Packages</a>
+    <a href="frozen-meals.html">Frozen meals</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn--solid" href="quote.html">Plan your menu</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="section planner-page" id="order">
+  <div class="wrap">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+
+    <div class="quote-card reveal">
+      <div class="quote-intro">
+        <p class="eyebrow eyebrow--light"><span class="rule"></span> Order online</p>
+        <h1>Place your order.</h1>
+        <p>Choose dishes and quantities, add your delivery details, and send the order to our kitchen on WhatsApp. We confirm availability, total price and delivery time before any payment.</p>
+
+        <ol class="steps">
+          <li><span>1</span><div><strong>Build your order</strong>Pick the dishes you want and how many of each.</div></li>
+          <li><span>2</span><div><strong>Send it on WhatsApp</strong>Your order opens ready to send, with a reference number.</div></li>
+          <li><span>3</span><div><strong>Confirm and pay</strong>We confirm price, delivery and payment details with you.</div></li>
+        </ol>
+
+        <div class="quote-direct">
+          <a href="tel:+2348025239338">+234 802 523 9338</a>
+          <a href="mailto:nwogucynthia24@gmail.com">nwogucynthia24@gmail.com</a>
+        </div>
+      </div>
+
+      <form class="quote-form order-form" id="orderForm" novalidate>
+        <h2 class="form-title">Your order</h2>
+        <p class="form-sub">Fields marked <span aria-hidden="true">*</span> are required. Prices are confirmed after the order is received — nothing is charged online.</p>
+
+        <h3 class="form-section">Choose dishes</h3>
+
+        <div class="order-groups">
+          <fieldset class="order-group">
+            <legend>Breakfast</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="English breakfast (eggs, sausages, toast and baked beans)"><span>English breakfast — eggs, sausages, toast and baked beans</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of English breakfast">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Nigerian breakfast (pap, akara, yam and egg sauce)"><span>Nigerian breakfast — pap, akara, yam and egg sauce</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of Nigerian breakfast">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-group">
+            <legend>Rice &amp; mains</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Jollof rice with grilled chicken and plantain"><span>Jollof rice with grilled chicken and plantain</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of jollof rice with grilled chicken and plantain">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Fried rice with assorted protein"><span>Fried rice with assorted protein</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of fried rice with assorted protein">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Coconut rice with fish or chicken"><span>Coconut rice with fish or chicken</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of coconut rice with fish or chicken">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Ofada rice with ayamase"><span>Ofada rice with ayamase</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of ofada rice with ayamase">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-group">
+            <legend>Soups &amp; swallow</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Egusi soup"><span>Egusi soup</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of egusi soup">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Efo riro"><span>Efo riro</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of efo riro">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Ogbono soup"><span>Ogbono soup</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of ogbono soup">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Pepper soup with assorted meats"><span>Pepper soup with assorted meats</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pepper soup with assorted meats">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Native rice"><span>Native rice</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of native rice">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Pounded yam"><span>Pounded yam</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pounded yam">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Amala"><span>Amala</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of amala">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Eba"><span>Eba</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of eba">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Semovita"><span>Semovita</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of semovita">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-group">
+            <legend>Dinner</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Grilled chicken with seasoned potatoes"><span>Grilled chicken with seasoned potatoes</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of grilled chicken with seasoned potatoes">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Stir-fried noodles with vegetables and protein"><span>Stir-fried noodles with vegetables and protein</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of stir-fried noodles">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Grilled fish with accompanying sides"><span>Grilled fish with accompanying sides</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of grilled fish with sides">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-group">
+            <legend>Small chops &amp; pastries</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Small chops box (puff-puff, spring rolls, samosas, peppered chicken and grilled fish)"><span>Small chops box — puff-puff, spring rolls, samosas, peppered chicken and grilled fish</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of small chops box">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Party platter (puff-puff, spring rolls, fries and peppered chicken)"><span>Party platter — puff-puff, spring rolls, fries and peppered chicken</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of party platter">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Puff-puff"><span>Puff-puff</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of puff-puff">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Spring rolls"><span>Spring rolls</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of spring rolls">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Samosas"><span>Samosas</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of samosas">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Meat pie"><span>Meat pie</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of meat pie">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="order-group">
+            <legend>Cakes &amp; desserts</legend>
+            <div class="order-items">
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Celebration cake"><span>Celebration cake — add size, flavour and message in the notes</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of celebration cakes">
+              </div>
+              <div class="order-item">
+                <label class="order-check"><input type="checkbox" name="item" value="Pastries and desserts selection"><span>Pastries and desserts selection</span></label>
+                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pastry and dessert selections">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="micro order-frozen">Weekly and monthly frozen meal packs are arranged separately — <a href="frozen-meals.html">see frozen meals</a>.</p>
+
+        <h3 class="form-section">Delivery details</h3>
+
+        <div class="field">
+          <label for="oName">Name <span aria-hidden="true">*</span></label>
+          <input id="oName" name="name" type="text" autocomplete="name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="oPhone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+          <input id="oPhone" name="phone" type="tel" autocomplete="tel" required placeholder="0803 000 0000">
+        </div>
+        <div class="field field--wide">
+          <label for="oAddress">Delivery address or area <span aria-hidden="true">*</span></label>
+          <input id="oAddress" name="address" type="text" autocomplete="street-address" required placeholder="e.g. 12 Admiralty Way, Lekki Phase 1">
+        </div>
+        <div class="field">
+          <label for="oEmail">Email</label>
+          <input id="oEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="oDate">Date needed</label>
+          <input id="oDate" name="date" type="date">
+        </div>
+        <div class="field field--wide">
+          <label for="oTime">Preferred delivery time</label>
+          <input id="oTime" name="time" type="text" placeholder="e.g. 11:30, or afternoon">
+        </div>
+        <div class="field field--wide">
+          <label for="oNotes">Swallow choices, cake details, dietary needs or anything else</label>
+          <textarea id="oNotes" name="notes" rows="4" placeholder="e.g. pounded yam with the egusi, vanilla cake for 20 with 'Happy Birthday Ada', two vegetarian portions…"></textarea>
+        </div>
+
+        <div class="order-summary">
+          <h3>Order summary</h3>
+          <ul id="orderSummaryList"><li class="order-empty">No dishes selected yet.</li></ul>
+          <p class="order-total"><span id="orderCount">0</span> items selected</p>
+          <p class="micro">Total price is confirmed by the kitchen before payment.</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn--solid btn--full" type="button" id="waOrder">Send order on WhatsApp</button>
+          <button class="btn btn--ghost btn--full" type="button" id="mailOrder">Send order by email</button>
+        </div>
+        <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+        <p class="micro">Nothing is stored on this website. Your order opens in WhatsApp or your email app, ready to send. Payment is arranged with the kitchen after confirmation.</p>
+        <noscript><p class="micro">This order form needs JavaScript. You can also call or WhatsApp us on <a href="tel:+2348025239338">+234 802 523 9338</a>.</p></noscript>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand brand--light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">2</span>
+        <span class="brand-text"><strong>2nd Home</strong><span>Kitchen &amp; Cakes</span></span>
+      </a>
+      <p class="foot-tagline">Good Food. Good Mood.</p>
+      <p class="foot-blurb">Corporate catering, food services and hospitality across Lagos.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="order.html" aria-current="page">Order now</a>
+      <a href="services.html">Services</a>
+      <a href="menu.html">Menu</a>
+      <a href="packages.html">Packages</a>
+      <a href="frozen-meals.html">Frozen meals</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="quote.html">Plan your menu</a>
+    </nav>
+    <div class="foot-contact">
+      <a href="tel:+2348025239338">+234 802 523 9338</a>
+      <a href="mailto:nwogucynthia24@gmail.com">nwogucynthia24@gmail.com</a>
+      <p>7 Akindele Coker Street,<br>Egbe-Ikotun, Alimosho, Lagos</p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="year">2026</span> 2nd Home Kitchen &amp; Cakes. CAC 8021855.</p>
+    <p>Registered in Lagos State, Nigeria.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
