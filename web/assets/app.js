@@ -1,3 +1,15 @@
+/* ================================================================
+   SUPABASE CONFIG — public client values, safe to ship in the page.
+   Replace here if the project changes; nothing else hardcodes them.
+   Dashboard: https://supabase.com/dashboard/project/nynnxkgnfpxqtmkvhmrk
+   Note: a publishable key is public, so row-level security on every
+   table is what actually protects the data.
+   ================================================================ */
+const SUPABASE = {
+  url: "https://nynnxkgnfpxqtmkvhmrk.supabase.co",
+  publishableKey: "sb_publishable_ojRQ0o_bRUygxekS-2k7Ew_496anNp1",
+};
+
 (() => {
   "use strict";
 
