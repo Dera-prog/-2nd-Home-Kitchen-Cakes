@@ -39,7 +39,7 @@ The site has eight pages. The home page is an overview; the primary navigation o
 
 Every page shares the same header, navigation and footer. The current page is marked with `aria-current="page"` in the navigation.
 
-Every "Request a quote" button opens **`quote.html`**, where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
+Every "Plan your menu" button opens **`quote.html`**, where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
 
 | Section | Content |
 | --- | --- |
