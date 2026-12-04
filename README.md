@@ -10,12 +10,12 @@ Built from the company's corporate profile. Static HTML, CSS and JavaScript — 
 
 | Environment | URL | Trigger |
 | --- | --- | --- |
-| Production (Vercel) | https://2nd-home-kitchen-cakes.vercel.app | Push to `main` |
+| Production (GitHub Pages) | https://dera-prog.github.io/-2nd-Home-Kitchen-Cakes/ | Push to `main` |
+| Mirror (Vercel) | https://2nd-home-kitchen-cakes.vercel.app | Push to `main` |
 | Staging (Vercel preview) | A new preview URL per push to `staging` (see the Vercel project dashboard) | Push to `staging` |
-| GitHub Pages | https://dera-prog.github.io/-2nd-Home-Kitchen-Cakes/ | Push to `main` |
 
-- **Vercel** builds the `web/` directory directly. The project has no framework and no build command; Vercel serves the files as-is.
-- **GitHub Pages** is deployed through `.github/workflows/pages.yml` using the official Pages actions, publishing the `web/` artifact.
+- **GitHub Pages** is the address to share. It is deployed through `.github/workflows/pages.yml` using the official Pages actions, publishing the `web/` artifact, and it hosts the complete site including every image.
+- **Vercel** mirrors the same `web/` directory. The project has no framework and no build command; Vercel serves the files as-is.
 - Both production targets read from `main`, so a single push ships the same files everywhere.
 
 Repository: https://github.com/Dera-prog/-2nd-Home-Kitchen-Cakes
@@ -211,7 +211,7 @@ Promote work by merging `staging` into `main`; both branches currently track the
 - Visible focus rings (`:focus-visible`) and a `prefers-reduced-motion` path that disables smooth scrolling; animation is CSS-only and reveal effects also work with JavaScript disabled.
 - Colour pairs (burgundy on cream, cream on burgundy) are chosen for contrast; muted body text is darker than the background by a wide margin.
 - Metadata: descriptive `<title>` and meta description, Open Graph and Twitter card tags, theme colour, SVG favicon, and a `FoodEstablishment` JSON-LD block with telephone, email, founder, address, cuisines and CAC credential.
-- Every page has its own canonical link and Open Graph tags; the canonical link, `og:url` and social image use absolute URLs pointing at the Vercel production domain (for example `/services.html`). Update them together if the primary domain changes.
+- Every page has its own canonical link and Open Graph tags; the canonical link, `og:url` and social image use absolute URLs pointing at the GitHub Pages address (for example `/services.html`). Update them together if the primary domain changes.
 - Images use descriptive alt text; the ticker and decorative SVG icons are hidden from assistive technology.
 
 ---
