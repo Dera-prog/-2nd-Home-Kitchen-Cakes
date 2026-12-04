@@ -6,6 +6,8 @@
 -- ---------------------------------------------------------------------------
 alter table public.reviews enable row level security;
 
+alter table public.reviews alter column id set default gen_random_uuid();
+alter table public.reviews alter column created_at set default now();
 alter table public.reviews alter column name set not null;
 alter table public.reviews alter column rating set not null;
 alter table public.reviews alter column comment set not null;
@@ -37,6 +39,8 @@ begin
   end if;
 end $$;
 
+-- Default Supabase grants may include update/delete; the site never needs them.
+revoke all on public.reviews from anon, authenticated;
 grant select, insert on public.reviews to anon, authenticated;
 
 drop policy if exists "reviews are public" on public.reviews;
@@ -70,6 +74,7 @@ create table if not exists public.menu_items (
 
 alter table public.menu_items enable row level security;
 
+revoke all on public.menu_items from anon, authenticated;
 grant select on public.menu_items to anon, authenticated;
 
 drop policy if exists "menu items are public" on public.menu_items;
