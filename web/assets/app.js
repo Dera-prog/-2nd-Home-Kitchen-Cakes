@@ -20,6 +20,27 @@ const SUPABASE = {
   const PHONE = "2348025239338";
   const EMAIL = "nwogucynthia24@gmail.com";
 
+  /* Supabase REST helpers — reads and the review insert only. */
+  const sbHeaders = {
+    apikey: SUPABASE.publishableKey,
+    Authorization: "Bearer " + SUPABASE.publishableKey,
+  };
+
+  const sbGet = async (query) => {
+    const res = await fetch(SUPABASE.url + "/rest/v1/" + query, { headers: sbHeaders });
+    if (!res.ok) throw new Error("GET " + query + " failed (" + res.status + ")");
+    return res.json();
+  };
+
+  const sbPost = async (table, row) => {
+    const res = await fetch(SUPABASE.url + "/rest/v1/" + table, {
+      method: "POST",
+      headers: { ...sbHeaders, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    });
+    if (!res.ok) throw new Error("POST " + table + " failed (" + res.status + ")");
+  };
+
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* Sticky header hairline */
@@ -415,21 +436,94 @@ const SUPABASE = {
     card.hidden = false;
   })();
 
-  /* Reviews -> WhatsApp */
+  /* Reviews: read from Supabase, post new ones, fall back to WhatsApp */
   (function () {
     const reviewForm = document.getElementById("reviewForm");
-    if (!reviewForm) return;
+    const rail = document.querySelector(".review-rail");
+    if (!reviewForm || !rail) return;
 
     const nameEl = document.getElementById("rName");
     const commentEl = document.getElementById("rComment");
     const valueEl = document.getElementById("ratingValue");
     const statusEl = document.getElementById("reviewStatus");
     const google = document.getElementById("reviewGoogle");
+    const submitBtn = document.getElementById("reviewSubmit");
 
     const rating = () => {
       const checked = reviewForm.querySelector('input[name="rating"]:checked');
-      return checked ? checked.value : "5";
+      return checked ? Number(checked.value) : 5;
     };
+
+    const formatMonth = (iso) => {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    };
+
+    const cardFor = (review) => {
+      const stars = Math.max(1, Math.min(5, Math.round(Number(review.rating)) || 5));
+
+      const card = document.createElement("article");
+      card.className = "review-card";
+
+      const top = document.createElement("div");
+      top.className = "review-top";
+
+      const name = document.createElement("p");
+      name.className = "review-name";
+      name.textContent = review.name;
+
+      const starRow = document.createElement("p");
+      starRow.className = "review-stars";
+      starRow.setAttribute("role", "img");
+      starRow.setAttribute("aria-label", stars + " out of 5 stars");
+
+      const filled = document.createElement("span");
+      filled.textContent = "★".repeat(stars);
+      starRow.append(filled);
+      if (stars < 5) {
+        const empty = document.createElement("span");
+        empty.className = "is-off";
+        empty.textContent = "★".repeat(5 - stars);
+        starRow.append(empty);
+      }
+
+      top.append(name, starRow);
+
+      const quote = document.createElement("blockquote");
+      quote.textContent = review.comment;
+
+      const date = document.createElement("p");
+      date.className = "review-date";
+      date.textContent = formatMonth(review.created_at);
+
+      card.append(top, quote, date);
+      return card;
+    };
+
+    const emptyCard = () => {
+      const card = document.createElement("article");
+      card.className = "review-card review-card--empty";
+      const text = document.createElement("p");
+      text.textContent = "No reviews yet — yours could be the first.";
+      card.append(text);
+      return card;
+    };
+
+    const showReview = (review) => {
+      const first = rail.firstElementChild;
+      rail.prepend(cardFor(review));
+      if (first && first.classList.contains("review-card--empty")) first.remove();
+      rail.scrollTo({ left: 0, behavior: "smooth" });
+    };
+
+    sbGet("reviews?select=name,rating,comment,created_at&order=created_at.desc&limit=12")
+      .then((rows) => {
+        rail.replaceChildren(...(rows.length ? rows.map(cardFor) : [emptyCard()]));
+      })
+      .catch(() => {
+        /* Table unreachable: keep the placeholder cards in the page. */
+      });
 
     reviewForm.querySelectorAll('input[name="rating"]').forEach((radio) => {
       radio.addEventListener("change", () => {
@@ -445,10 +539,13 @@ const SUPABASE = {
       });
     });
 
-    reviewForm.addEventListener("submit", (event) => {
+    reviewForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitBtn.disabled) return;
+
       const name = nameEl.value.trim();
       const comment = commentEl.value.trim();
+      const stars = rating();
 
       nameEl.classList.toggle("is-bad", !name);
       commentEl.classList.toggle("is-bad", !comment);
@@ -459,10 +556,24 @@ const SUPABASE = {
         return;
       }
 
-      const text = "New review from " + name + ", " + rating() + " stars: " + comment;
-      window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      statusEl.classList.add("is-ok");
-      statusEl.textContent = "Opening WhatsApp — please press send in the chat.";
+      submitBtn.disabled = true;
+      statusEl.classList.remove("is-ok");
+      statusEl.textContent = "Posting your review…";
+
+      try {
+        await sbPost("reviews", { name, rating: stars, comment });
+        showReview({ name, rating: stars, comment, created_at: new Date().toISOString() });
+        commentEl.value = "";
+        statusEl.classList.add("is-ok");
+        statusEl.textContent = "Thank you — your review is posted.";
+      } catch (error) {
+        const text = "New review from " + name + ", " + stars + " stars: " + comment;
+        window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+        statusEl.classList.remove("is-ok");
+        statusEl.textContent = "Could not post right now — opening WhatsApp instead. Please press send.";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     google.addEventListener("click", (event) => {
@@ -472,6 +583,38 @@ const SUPABASE = {
         statusEl.textContent = "The Google review link is not set yet.";
       }
     });
+  })();
+
+  /* Menu page: the four lists render from Supabase when rows exist */
+  (function () {
+    const lists = document.querySelectorAll("[data-menu-section]");
+    if (!lists.length) return;
+
+    sbGet("menu_items?select=section,name&is_active=is.true&order=section.asc,sort_order.asc")
+      .then((rows) => {
+        if (!rows.length) return;
+
+        const bySection = new Map();
+        rows.forEach((row) => {
+          if (!bySection.has(row.section)) bySection.set(row.section, []);
+          bySection.get(row.section).push(row.name);
+        });
+
+        lists.forEach((list) => {
+          const names = bySection.get(list.dataset.menuSection);
+          if (!names || !names.length) return;
+          list.replaceChildren(
+            ...names.map((text) => {
+              const item = document.createElement("li");
+              item.textContent = text;
+              return item;
+            })
+          );
+        });
+      })
+      .catch(() => {
+        /* Table unreachable: keep the static menu in the page. */
+      });
   })();
 
   /* Quote form -> WhatsApp or email */
