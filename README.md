@@ -24,7 +24,7 @@ Repository: https://github.com/Dera-prog/2nd-Home-Kitchen-Cakes
 
 ## What's on the site
 
-The site has nine pages. The home page is an overview; the primary navigation opens a dedicated page for each area.
+The site has ten pages. The home page is an overview; the primary navigation opens a dedicated page for each area.
 
 | Page | File | Content |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ The site has nine pages. The home page is an overview; the primary navigation op
 | Contact | `contact.html` | Phone, WhatsApp, email, address with Google Maps link, chief executive, CAC card and "three details that speed up a quote" |
 | Menu planner | `quote.html` | The form visitors fill in to build and send a catering brief |
 | Order | `order.html` | Pick dishes and quantities, add delivery details, and send a formal order to the kitchen |
+| Receipt | `receipt.html` | Read-only order receipt built from the link in the order message: customer details, items with quantities, total, notes, Print and Reply on WhatsApp |
 
 Every page shares the same header, navigation and footer. The current page is marked with `aria-current="page"` in the navigation.
 
@@ -49,7 +50,7 @@ The header button on every page except the planner reads **"Order now"** and ope
 | Summary | Live list of selected dishes and total item count; price is confirmed by the kitchen before payment |
 | Notes | Free-text dietary needs or instructions |
 
-Each order gets a client-side reference (`2HK-YYMMDD-XXXX`) written into the message subject and body, so the kitchen can quote against it. Nothing is stored and no payment is taken on the site; the visitor presses send inside WhatsApp or their email client.
+Each order gets a client-side reference (`2HK-YYMMDD-XXXX`) written into the message subject and body, so the kitchen can quote against it. The WhatsApp message is deliberately short — `New order <ref>, <name>, <count> items. Tap to open the receipt:` followed by a link to `receipt.html` with the full order encoded in the URL hash. Nothing is stored and no payment is taken on the site; the visitor presses send inside WhatsApp or their email client.
 
 The **"Plan your menu"** button on the planner itself stays on **`quote.html`**, where the visitor builds a detailed catering brief and sends it via WhatsApp or email:
 
@@ -80,9 +81,10 @@ Every page begins with a skip-to-content link. A floating WhatsApp button appear
 │   ├── contact.html              # direct contact details and address
 │   ├── quote.html                # menu planner page with the brief form
 │   ├── order.html                # ordering page with dish picker and quantities
+│   ├── receipt.html              # order receipt read from the URL hash
 │   └── assets/
 │       ├── styles.css            # design tokens + all component styles
-│       ├── app.js                # header, nav, reveal, lightbox, order and quote forms
+│       ├── app.js                # header, nav, reveal, lightbox, order, receipt and quote forms
 │       ├── favicon.svg           # burgundy/gold "2" mark
 │       └── img/
 │           ├── hero-portrait.jpg     # 1200×1400 — hero arch image
@@ -194,10 +196,22 @@ A live summary (`#orderSummaryList`, `#orderCount`) updates on every change. On 
 
 1. Validates name, phone, address, optional email and at least one selected dish.
 2. Generates an order reference, `2HK-` + date (YYMMDD) + four random characters.
-3. Composes the order message — reference, contact, address, date/time, one `• qty × dish` line per item, total item count, notes and a request to confirm availability, price and delivery.
-4. **Send order on WhatsApp** opens `https://wa.me/<PHONE>?text=<message>`; **Send order by email** opens a `mailto:` with subject `Order <ref> — 2nd Home Kitchen & Cakes`.
+3. Encodes the whole order as compact JSON — keys `n` reference, `c` name, `p` phone, `e` email, `a` address, `d` date, `t` time, `o` notes, `i` `[dish, qty]` pairs — into base64url and appends it to `receipt.html` as the URL hash.
+4. **Send order on WhatsApp** opens `https://wa.me/<PHONE>?text=<short summary + receipt link>`; **Send order by email** opens a `mailto:` with subject `Order <ref> — 2nd Home Kitchen & Cakes` and the full written order.
+
+`receipt.html` never posts anywhere: it decodes the hash locally, shows the receipt card and a plain 404-style message if the link is incomplete. It is marked `noindex`. The receipt link is built from the page the order was placed on, so it stays on whichever host the customer used.
 
 The price is deliberately left out: the kitchen confirms the total and payment in the conversation. The order logic is an IIFE in `web/assets/app.js` placed **before** the quote block, because the quote block ends with `if (!form) return;`. To add a dish, copy one `.order-item` block inside the right fieldset and give the checkbox a unique `value`.
+
+### Receipt page
+
+`receipt.html` is the document the kitchen opens from WhatsApp. It reads the hash once, renders the receipt card and leaves the URL alone, so a reload or a re-share shows the same order.
+
+- **Print** calls `window.print()`. The `@media print` block at the end of `styles.css` hides the site header, footer and buttons, drops the burgundy header to black on white, and keeps each item row from breaking across pages.
+- **Reply to customer** normalises the customer's number to international form (`0…` → `234…`) and opens `https://wa.me/<their number>` with a short greeting.
+- If the hash is missing or malformed, the page shows "No order to show" with a link to `order.html`; it never renders an empty card.
+
+The page sets `noindex, nofollow` and has no canonical link, because each link holds one customer's details.
 
 ---
 

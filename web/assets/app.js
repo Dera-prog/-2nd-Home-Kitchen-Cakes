@@ -73,6 +73,38 @@
     ).observe(quoteSec);
   }
 
+  /* Order payload shared by the order and receipt pages */
+  const toBase64Url = (text) => {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    bytes.forEach((b) => (binary += String.fromCharCode(b)));
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+
+  const fromBase64Url = (encoded) => {
+    const b64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const binary = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
+    return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
+  };
+
+  const receiptUrl = (order) => {
+    const url = new URL("receipt.html", window.location.href);
+    url.hash = toBase64Url(
+      JSON.stringify({
+        n: order.ref,
+        c: order.name,
+        p: order.phone,
+        e: order.email,
+        a: order.address,
+        d: order.date,
+        t: order.time,
+        o: order.notes,
+        i: order.items.map((it) => [it.name, it.qty]),
+      })
+    );
+    return url.href;
+  };
+
   /* Order page -> WhatsApp or email */
   (() => {
     const orderForm = document.getElementById("orderForm");
@@ -183,46 +215,64 @@
       return true;
     };
 
-    const buildMessage = () => {
+    const buildOrder = () => {
       const items = selectedItems();
-      const ref = orderRef();
+      return {
+        ref: orderRef(),
+        items,
+        count: items.reduce((n, it) => n + it.qty, 0),
+        name: fields.name.value.trim(),
+        phone: fields.phone.value.trim(),
+        email: fields.email.value.trim(),
+        address: fields.address.value.trim(),
+        date: fields.date.value,
+        time: fields.time.value.trim(),
+        notes: fields.notes.value.trim(),
+      };
+    };
+
+    const detailedText = (order) => {
       const lines = [
         "New order — 2nd Home Kitchen & Cakes",
-        "Order ref: " + ref,
+        "Order ref: " + order.ref,
         "",
-        "Name: " + fields.name.value.trim(),
-        "Phone: " + fields.phone.value.trim(),
+        "Name: " + order.name,
+        "Phone: " + order.phone,
       ];
-      if (fields.email.value.trim()) lines.push("Email: " + fields.email.value.trim());
-      lines.push("Delivery address: " + fields.address.value.trim());
-      if (fields.date.value) lines.push("Date needed: " + prettyDate(fields.date.value));
-      if (fields.time.value.trim()) lines.push("Preferred time: " + fields.time.value.trim());
+      if (order.email) lines.push("Email: " + order.email);
+      lines.push("Delivery address: " + order.address);
+      if (order.date) lines.push("Date needed: " + prettyDate(order.date));
+      if (order.time) lines.push("Preferred time: " + order.time);
       lines.push("", "Order:");
-      items.forEach((it) => lines.push("• " + it.qty + " × " + it.name));
-      lines.push("", "Total items: " + items.reduce((n, it) => n + it.qty, 0));
-      if (fields.notes.value.trim()) lines.push("", "Notes: " + fields.notes.value.trim());
+      order.items.forEach((it) => lines.push("• " + it.qty + " × " + it.name));
+      lines.push("", "Total items: " + order.count);
+      if (order.notes) lines.push("", "Notes: " + order.notes);
       lines.push("", "Please confirm availability, total price and delivery.");
-      return { ref, text: lines.join("\n") };
+      return lines.join("\n");
     };
 
     const send = (channel) => {
       if (!validate()) return;
-      const { ref, text } = buildMessage();
+      const order = buildOrder();
       if (channel === "whatsapp") {
+        const text =
+          "New order " + order.ref + ", " + order.name + ", " + order.count +
+          " items. Tap to open the receipt:\n" + receiptUrl(order);
         window.open(
           "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text),
           "_blank",
           "noopener"
         );
         statusEl.textContent =
-          "Order " + ref + " is ready — WhatsApp should open with it filled in. Please press send.";
+          "Order " + order.ref + " is ready — WhatsApp should open with the receipt link. Please press send.";
       } else {
+        const text = detailedText(order);
         window.location.href =
           "mailto:" + EMAIL +
-          "?subject=" + encodeURIComponent("Order " + ref + " — 2nd Home Kitchen & Cakes") +
+          "?subject=" + encodeURIComponent("Order " + order.ref + " — 2nd Home Kitchen & Cakes") +
           "&body=" + encodeURIComponent(text);
         statusEl.textContent =
-          "Order " + ref + " is ready — your email app should open with it filled in. Please send it.";
+          "Order " + order.ref + " is ready — your email app should open with it filled in. Please send it.";
       }
       statusEl.classList.add("is-ok");
     };
@@ -239,6 +289,118 @@
     orderForm.addEventListener("input", render);
     orderForm.addEventListener("change", render);
     render();
+  })();
+
+  /* Receipt page -> render the order carried in the link */
+  (() => {
+    const card = document.getElementById("receiptCard");
+    if (!card) return;
+
+    const emptyEl = document.getElementById("receiptEmpty");
+    const hash = window.location.hash.replace(/^#/, "");
+    let order = null;
+
+    if (hash) {
+      try {
+        order = JSON.parse(fromBase64Url(hash));
+      } catch (err) {
+        order = null;
+      }
+    }
+
+    if (!order || !order.n || !Array.isArray(order.i) || !order.i.length) {
+      emptyEl.hidden = false;
+      return;
+    }
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value || "";
+    };
+
+    setText("receiptRef", order.n);
+    setText("receiptName", order.c);
+    setText("receiptAddress", order.a);
+    document.title = "Order " + order.n + " — 2nd Home Kitchen & Cakes";
+
+    const phoneEl = document.getElementById("receiptPhone");
+    if (order.p) {
+      phoneEl.textContent = order.p;
+      phoneEl.href = "tel:" + order.p.replace(/[^\d+]/g, "");
+    } else {
+      phoneEl.closest(".receipt-detail").hidden = true;
+    }
+
+    if (order.e) {
+      const emailEl = document.getElementById("receiptEmail");
+      emailEl.textContent = order.e;
+      emailEl.href = "mailto:" + order.e;
+      document.getElementById("receiptEmailRow").hidden = false;
+    }
+
+    if (order.d) {
+      const [y, m, d] = order.d.split("-").map(Number);
+      const when = new Date(y, m - 1, d);
+      if (!isNaN(when)) {
+        setText(
+          "receiptDate",
+          when.toLocaleDateString("en-NG", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        );
+        document.getElementById("receiptDateRow").hidden = false;
+      }
+    }
+
+    if (order.t) {
+      setText("receiptTime", order.t);
+      document.getElementById("receiptTimeRow").hidden = false;
+    }
+
+    const list = document.getElementById("receiptItems");
+    let total = 0;
+    order.i.forEach(([name, qty]) => {
+      const qtyNum = Math.max(1, parseInt(qty, 10) || 1);
+      total += qtyNum;
+      const li = document.createElement("li");
+      const qtyEl = document.createElement("span");
+      qtyEl.className = "receipt-qty";
+      qtyEl.textContent = qtyNum + " ×";
+      const nameEl = document.createElement("span");
+      nameEl.textContent = String(name);
+      li.append(qtyEl, nameEl);
+      list.appendChild(li);
+    });
+    setText("receiptCount", String(total));
+
+    if (order.o) {
+      setText("receiptNotes", order.o);
+      document.getElementById("receiptNotesRow").hidden = false;
+    }
+
+    const reply = document.getElementById("receiptReply");
+    let digits = String(order.p || "").replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = "234" + digits.slice(1);
+    else if (digits && !digits.startsWith("234") && digits.length === 10) digits = "234" + digits;
+
+    if (digits) {
+      const firstName = String(order.c || "").trim().split(/\s+/)[0] || "there";
+      reply.href =
+        "https://wa.me/" + digits + "?text=" +
+        encodeURIComponent(
+          "Hello " + firstName + ", thank you for order " + order.n +
+          " with 2nd Home Kitchen & Cakes. We are confirming availability, price and delivery now."
+        );
+    } else {
+      reply.hidden = true;
+    }
+
+    document.getElementById("receiptPrint").addEventListener("click", () => window.print());
+
+    card.hidden = false;
   })();
 
   /* Quote form -> WhatsApp or email */

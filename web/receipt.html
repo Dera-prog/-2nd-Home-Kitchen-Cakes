@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order receipt — 2nd Home Kitchen &amp; Cakes</title>
+<meta name="description" content="Order receipt for 2nd Home Kitchen &amp; Cakes: customer details, dishes and quantities, delivery date and notes.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#56140F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="2nd Home Kitchen and Cakes — home">
+      <span class="brand-mark" aria-hidden="true">2</span>
+      <span class="brand-text">
+        <strong>2nd Home</strong>
+        <span>Kitchen &amp; Cakes</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="services.html">Services</a>
+      <a href="menu.html">Menu</a>
+      <a href="packages.html">Packages</a>
+      <a href="frozen-meals.html">Frozen meals</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn btn--sm btn--solid" href="order.html">Order now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menu</a>
+    <a href="packages.html">Packages</a>
+    <a href="frozen-meals.html">Frozen meals</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn--solid" href="order.html">Order now</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="receipt-page">
+  <div class="wrap">
+    <article class="receipt-card" id="receiptCard" hidden>
+      <header class="receipt-head">
+        <div class="receipt-brand">
+          <span class="receipt-mark" aria-hidden="true">2</span>
+          <div>
+            <strong>2nd Home Kitchen &amp; Cakes</strong>
+            <span>Good Food. Good Mood.</span>
+          </div>
+        </div>
+        <div class="receipt-no">
+          <span>Order number</span>
+          <strong id="receiptRef">—</strong>
+        </div>
+      </header>
+
+      <div class="receipt-body">
+        <div class="receipt-grid">
+          <div class="receipt-detail">
+            <span>Customer</span>
+            <strong id="receiptName"></strong>
+          </div>
+          <div class="receipt-detail">
+            <span>Phone / WhatsApp</span>
+            <a id="receiptPhone"></a>
+          </div>
+          <div class="receipt-detail" id="receiptEmailRow" hidden>
+            <span>Email</span>
+            <a id="receiptEmail"></a>
+          </div>
+          <div class="receipt-detail" id="receiptDateRow" hidden>
+            <span>Date needed</span>
+            <strong id="receiptDate"></strong>
+          </div>
+          <div class="receipt-detail" id="receiptTimeRow" hidden>
+            <span>Preferred time</span>
+            <strong id="receiptTime"></strong>
+          </div>
+          <div class="receipt-detail receipt-detail--wide">
+            <span>Delivery address</span>
+            <strong id="receiptAddress"></strong>
+          </div>
+        </div>
+
+        <h2 class="receipt-title">Items</h2>
+        <ul class="receipt-items" id="receiptItems"></ul>
+        <p class="receipt-total"><span>Total items</span><strong id="receiptCount">0</strong></p>
+
+        <div class="receipt-notes" id="receiptNotesRow" hidden>
+          <span>Notes</span>
+          <p id="receiptNotes"></p>
+        </div>
+
+        <p class="receipt-note">Prices and delivery are confirmed by the kitchen before payment. This is an order summary, not a payment receipt. To change anything, call <a href="tel:+2348025239338">+234 802 523 9338</a>.</p>
+      </div>
+
+      <div class="receipt-actions">
+        <button class="btn btn--solid" type="button" id="receiptPrint">Print receipt</button>
+        <a class="btn btn--ghost" id="receiptReply" href="#" target="_blank" rel="noopener">Reply to customer on WhatsApp</a>
+      </div>
+    </article>
+
+    <div class="receipt-empty" id="receiptEmpty" hidden>
+      <p class="eyebrow"><span class="rule"></span> Order receipt</p>
+      <h1>No order to show.</h1>
+      <p>This receipt link looks incomplete. Ask the customer to send the order again, or start a new order from the menu.</p>
+      <a class="btn btn--solid" href="order.html">Start an order</a>
+    </div>
+
+    <noscript>
+      <div class="receipt-empty noscript-note">
+        <p class="eyebrow"><span class="rule"></span> Order receipt</p>
+        <h1>This receipt needs JavaScript.</h1>
+        <p>The order details are read from the link in the customer's WhatsApp message. Enable JavaScript, or call <a class="inline-link" href="tel:+2348025239338">+234 802 523 9338</a>.</p>
+      </div>
+    </noscript>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand brand--light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">2</span>
+        <span class="brand-text"><strong>2nd Home</strong><span>Kitchen &amp; Cakes</span></span>
+      </a>
+      <p class="foot-tagline">Good Food. Good Mood.</p>
+      <p class="foot-blurb">Corporate catering, food services and hospitality across Lagos.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="order.html">Order now</a>
+      <a href="services.html">Services</a>
+      <a href="menu.html">Menu</a>
+      <a href="packages.html">Packages</a>
+      <a href="frozen-meals.html">Frozen meals</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="quote.html">Plan your menu</a>
+    </nav>
+    <div class="foot-contact">
+      <a href="tel:+2348025239338">+234 802 523 9338</a>
+      <a href="mailto:nwogucynthia24@gmail.com">nwogucynthia24@gmail.com</a>
+      <p>7 Akindele Coker Street,<br>Egbe-Ikotun, Alimosho, Lagos</p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© <span id="year">2026</span> 2nd Home Kitchen &amp; Cakes. CAC 8021855.</p>
+    <p>Registered in Lagos State, Nigeria.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
