@@ -10,7 +10,7 @@ Built from the company's corporate profile. Static HTML, CSS and JavaScript — 
 
 | Environment | URL | Trigger |
 | --- | --- | --- |
-| Production (GitHub Pages) | https://dera-prog.github.io/-2nd-Home-Kitchen-Cakes/ | Push to `main` |
+| Production (GitHub Pages) | https://dera-prog.github.io/2nd-Home-Kitchen-Cakes/ | Push to `main` |
 | Mirror (Vercel) | https://2nd-home-kitchen-cakes.vercel.app | Push to `main` |
 | Staging (Vercel preview) | A new preview URL per push to `staging` (see the Vercel project dashboard) | Push to `staging` |
 
@@ -18,7 +18,7 @@ Built from the company's corporate profile. Static HTML, CSS and JavaScript — 
 - **Vercel** mirrors the same `web/` directory. The project has no framework and no build command; Vercel serves the files as-is.
 - Both production targets read from `main`, so a single push ships the same files everywhere.
 
-Repository: https://github.com/Dera-prog/-2nd-Home-Kitchen-Cakes
+Repository: https://github.com/Dera-prog/2nd-Home-Kitchen-Cakes
 
 ---
 
