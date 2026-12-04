@@ -28,7 +28,7 @@ The site has ten pages. The home page is an overview; the primary navigation ope
 
 | Page | File | Content |
 | --- | --- | --- |
-| Home | `index.html` | Hero with quick stats, about summary, six services, menu summary, packages, frozen meals, capacity and commitment, quote panel and contact details |
+| Home | `index.html` | Hero with quick stats, about summary, six services, menu summary, packages, frozen meals, capacity and commitment, customer reviews and review form, quote panel and contact details |
 | Services | `services.html` | The six services in detail: who each suits, what is planned (headcount, menu, portions, delivery, budget), a cakes/small chops/meat pie delivery note and a link to the planner |
 | Menu | `menu.html` | Full menu — breakfast, lunch packages, Nigerian cuisine, dinner, small chops, pastries, cakes and desserts — a photo gallery of small chops boxes, platters and celebration cakes, plus the printed menu lightbox |
 | Packages | `packages.html` | Five sample corporate packages, plus the six inputs that shape every quotation |
@@ -84,7 +84,7 @@ Every page begins with a skip-to-content link. A floating WhatsApp button appear
 │   ├── receipt.html              # order receipt read from the URL hash
 │   └── assets/
 │       ├── styles.css            # design tokens + all component styles
-│       ├── app.js                # header, nav, reveal, lightbox, order, receipt and quote forms
+│       ├── app.js                # header, nav, reveal, lightbox, order, receipt, review and quote forms
 │       ├── favicon.svg           # burgundy/gold "2" mark
 │       └── img/
 │           ├── hero-portrait.jpg     # 1200×1400 — hero arch image
@@ -212,6 +212,15 @@ The price is deliberately left out: the kitchen confirms the total and payment i
 - If the hash is missing or malformed, the page shows "No order to show" with a link to `order.html`; it never renders an empty card.
 
 The page sets `noindex, nofollow` and has no canonical link, because each link holds one customer's details.
+
+### Reviews section
+
+The home page carries a `#reviews` section between capacity and the quote panel. It has two parts:
+
+- **Review cards.** A `.review-rail` is a horizontal flex row inside a `role="region"` with a `tabindex="0"` so it can be scrolled from the keyboard. Cards use `scroll-snap-align:start` with `scroll-snap-type:x mandatory`. Three placeholder cards are in the markup — name, star row, comment and date — and each card is one `<article class="review-card">`. Replace the bracketed text with real feedback, or copy a card block to add another. Stars are plain `★` characters; a `.is-off` span colours the unfilled ones, and each row carries an `aria-label` such as `4 out of 5 stars`.
+- **Leave a review.** The card contains `#rName`, a five-radio rating group (`name="rating"`, default 5) and `#rComment`. The radios are visually hidden and their `★` labels are the 44 px targets; the current value is mirrored in `#ratingValue` with `aria-live`. On submit the script validates name and comment, then opens `https://wa.me/2348025239338?text=…` with exactly `New review from <name>, <stars> stars: <comment>`. Like the other forms it stores nothing; the visitor presses send in WhatsApp.
+
+The second button, `#reviewGoogle`, is a link with `href="#"`. Replace it with the Google Business Profile review URL; until then a click shows "The Google review link is not set yet." The review logic is an IIFE in `web/assets/app.js` placed **before** the quote block, for the same `if (!form) return;` reason as the order block.
 
 ---
 

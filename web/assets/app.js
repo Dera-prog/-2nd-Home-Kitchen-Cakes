@@ -403,6 +403,65 @@
     card.hidden = false;
   })();
 
+  /* Reviews -> WhatsApp */
+  (function () {
+    const reviewForm = document.getElementById("reviewForm");
+    if (!reviewForm) return;
+
+    const nameEl = document.getElementById("rName");
+    const commentEl = document.getElementById("rComment");
+    const valueEl = document.getElementById("ratingValue");
+    const statusEl = document.getElementById("reviewStatus");
+    const google = document.getElementById("reviewGoogle");
+
+    const rating = () => {
+      const checked = reviewForm.querySelector('input[name="rating"]:checked');
+      return checked ? checked.value : "5";
+    };
+
+    reviewForm.querySelectorAll('input[name="rating"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        valueEl.textContent = rating() + " of 5 stars";
+      });
+    });
+
+    [nameEl, commentEl].forEach((el) => {
+      el.addEventListener("input", () => {
+        el.classList.remove("is-bad");
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-ok");
+      });
+    });
+
+    reviewForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = nameEl.value.trim();
+      const comment = commentEl.value.trim();
+
+      nameEl.classList.toggle("is-bad", !name);
+      commentEl.classList.toggle("is-bad", !comment);
+      if (!name || !comment) {
+        statusEl.classList.remove("is-ok");
+        statusEl.textContent = "Please add your name and a short comment.";
+        (name ? commentEl : nameEl).focus();
+        return;
+      }
+
+      const text = "New review from " + name + ", " + rating() + " stars: " + comment;
+      window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      statusEl.classList.add("is-ok");
+      statusEl.textContent = "Opening WhatsApp — please press send in the chat.";
+    });
+
+    google.addEventListener("click", (event) => {
+      if (google.getAttribute("href") === "#") {
+        event.preventDefault();
+        statusEl.classList.remove("is-ok");
+        statusEl.textContent = "The Google review link is not set yet.";
+      }
+    });
+  })();
+
   /* Quote form -> WhatsApp or email */
   const form = document.getElementById("quoteForm");
   if (!form) return;
