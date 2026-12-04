@@ -1,0 +1,10 @@
+# Qoder Sites preview descriptor (tool-generated)
+*.qoder.site
+.qoder/
+
+# Vercel
+.vercel
+
+# OS
+.DS_Store
+Thumbs.db
