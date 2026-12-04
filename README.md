@@ -1,6 +1,6 @@
 # 2nd Home Kitchen & Cakes — website
 
-Marketing site for **2nd Home Kitchen & Cakes**, a Lagos-based catering and food services business. The site presents the company's services, full menu, sample corporate packages, prepared and frozen meal options, operating capacity and CAC registration, and gives visitors a quote request that hands off to WhatsApp or email.
+Marketing site for **2nd Home Kitchen & Cakes**, a Lagos-based catering and food services business. The site presents the company's services, full menu, sample corporate packages, prepared and frozen meal options, operating capacity and CAC registration. A dedicated menu-planner page collects the visitor's brief and hands it off to WhatsApp or email.
 
 Built from the company's corporate profile. Static HTML, CSS and JavaScript — no build step, no package manager, no JavaScript dependencies. The only external runtime assets are the Fraunces and Instrument Sans web fonts loaded from Google Fonts.
 
@@ -34,11 +34,22 @@ Repository: https://github.com/Dera-prog/-2nd-Home-Kitchen-Cakes
 | Packages | `#packages` | Five sample corporate packages, including a custom option |
 | Frozen meals | `#frozen` | Portioned ready-to-heat meals, storage and reheating guidance |
 | Capacity & commitment | `#capacity` | 1,000 meals/day with stated caveats, Lagos coverage, service commitments |
-| Quote | `#quote` | Three-step process and a quote form that opens WhatsApp or email pre-filled |
+| Quote | `#quote` | Three-step process and a panel linking to the menu planner page |
 | Contact | `#contact` | Phone, email, address with Google Maps link, chief executive, CAC certificate summary |
 | Footer | — | Brand, quick links, contact details, copyright year (set at runtime) |
 
-A floating WhatsApp button and a skip-to-content link are present on every page.
+Every "Request a quote" button on the home page opens **`quote.html`**, a second page where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
+
+| Section | Content |
+| --- | --- |
+| Your brief | Organisation or name, phone, email |
+| The service | Service type, people to serve, date needed, frequency (one-off / daily / weekly / monthly), delivery area |
+| Menu preferences | Cuisine (Nigerian, Continental, mix of both) and menu interests (breakfast, lunch packages, dinner, soups and swallow, small chops, pastries and desserts) |
+| Notes | Free-text menu ideas and dietary requirements |
+
+The planner repeats the header, navigation, footer, phone and email, and links back to the main page.
+
+A floating WhatsApp button and a skip-to-content link are present on the home page; the planner page has the skip link and direct phone/email links instead.
 
 ---
 
@@ -47,7 +58,8 @@ A floating WhatsApp button and a skip-to-content link are present on every page.
 ```
 .
 ├── web/                          # the published site — this is the deployable output
-│   ├── index.html                # entire page: markup, metadata, JSON-LD
+│   ├── index.html                # home page: markup, metadata, JSON-LD
+│   ├── quote.html                # menu planner page with the brief form
 │   └── assets/
 │       ├── styles.css            # design tokens + all component styles
 │       ├── app.js                # header, nav, reveal, lightbox, quote form
@@ -90,7 +102,7 @@ No install, no compile, no watch mode. Edit a file and refresh.
 
 ### Content
 
-Most copy is plain markup in `web/index.html` — headlines, service descriptions, menu items, package blurbs and contact details. There is no CMS and no data file; edit the HTML and commit.
+Most copy is plain markup in `web/index.html` — headlines, service descriptions, menu items, package blurbs and contact details. The form copy lives in `web/quote.html`. There is no CMS and no data file; edit the HTML and commit.
 
 ### Contact details appear in several places
 
@@ -98,14 +110,14 @@ Change these **together**, or the site will show inconsistent information:
 
 | Detail | Locations |
 | --- | --- |
-| Phone / WhatsApp | header CTAs are anchors only; the number itself appears in the contact list, quote card, footer, WhatsApp FAB (`wa.me` link), JSON-LD `telephone`, and `PHONE` in `web/assets/app.js` |
-| Email | contact list, quote card, footer, JSON-LD `email`, and `EMAIL` in `web/assets/app.js` |
+| Phone / WhatsApp | header CTAs are anchors only; the number itself appears in the home contact list, quote panel, planner page, footer, WhatsApp FAB (`wa.me` link), JSON-LD `telephone`, and `PHONE` in `web/assets/app.js` |
+| Email | home contact list, quote panel, planner page, footer, JSON-LD `email`, and `EMAIL` in `web/assets/app.js` |
 | Address | contact section, footer, JSON-LD `address` |
 
 Find them all at once with:
 
 ```bash
-grep -n "8035734487\|nwogucynthia24\|Akindele" web/index.html web/assets/app.js
+grep -n "8035734487\|nwogucynthia24\|Akindele" web/index.html web/quote.html web/assets/app.js
 ```
 
 ### Brand and design tokens
@@ -129,16 +141,18 @@ Change a token once and it propagates through every section. Layout breakpoints 
 
 Photography was extracted from the company profile PDF. Each `<img>` carries `width`/`height` attributes that must match the real aspect ratio to prevent layout shift — update them if you replace a file. Keep the OG image at 1200×630.
 
-### Quote form
+### Menu planner form
 
-The form in `#quote` (fields `qName`, `qPhone`, `qEmail`, `qService`, `qPeople`, `qDate`, `qNotes`) **stores nothing and posts nowhere**. On submit it:
+The form on `quote.html` (fields `qName`, `qPhone`, `qEmail`, `qService`, `qPeople`, `qDate`, `qFrequency`, `qArea`, cuisine radio group, interests checkboxes, `qNotes`) **stores nothing and posts nowhere**. On submit it:
 
 1. Validates name and phone as required, and checks email format only if one is entered.
-2. Composes a plain-text enquiry from the filled fields.
+2. Composes a plain-text brief from the filled fields — headcount, date, frequency, delivery area, cuisine, menu interests and notes.
 3. **Send on WhatsApp** opens `https://wa.me/<PHONE>?text=<message>` in a new tab.
 4. **Send by email** opens a `mailto:` link with a subject and body pre-filled.
 
-The visitor still has to press send inside WhatsApp or their email client. To change that behaviour (for example, a real form endpoint), replace the two click handlers at the bottom of `web/assets/app.js` and remove the "nothing is stored" note in the form markup.
+The visitor still has to press send inside WhatsApp or their email client. The message builder is `buildMessage()` in `web/assets/app.js`; the two click handlers sit at the bottom of the same file. To switch to a real form endpoint, replace those handlers and remove the "nothing is stored" note in the form markup.
+
+The menu interests and cuisine controls are plain radio buttons and checkboxes styled as chips, so they work without JavaScript and are announced correctly by screen readers. They are added to the message automatically; adding a new chip means adding one `<label class="chip">` pair with a shared `name`.
 
 ---
 
@@ -185,7 +199,7 @@ Promote work by merging `staging` into `main`; both branches currently track the
 - Visible focus rings (`:focus-visible`) and a `prefers-reduced-motion` path that disables smooth scrolling; animation is CSS-only and reveal effects also work with JavaScript disabled.
 - Colour pairs (burgundy on cream, cream on burgundy) are chosen for contrast; muted body text is darker than the background by a wide margin.
 - Metadata: descriptive `<title>` and meta description, Open Graph and Twitter card tags, theme colour, SVG favicon, and a `FoodEstablishment` JSON-LD block with telephone, email, founder, address, cuisines and CAC credential.
-- The canonical link, `og:url` and social image use absolute URLs pointing at the Vercel production domain. Update all three together if the primary domain changes.
+- Both pages have their own canonical link and Open Graph tags; the canonical link, `og:url` and social image use absolute URLs pointing at the Vercel production domain (`/` and `/quote.html`). Update them together if the primary domain changes.
 - Images use descriptive alt text; the ticker and decorative SVG icons are hidden from assistive technology.
 
 ---

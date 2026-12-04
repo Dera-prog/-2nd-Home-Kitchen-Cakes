@@ -85,6 +85,8 @@
     service: document.getElementById("qService"),
     people: document.getElementById("qPeople"),
     date: document.getElementById("qDate"),
+    frequency: document.getElementById("qFrequency"),
+    area: document.getElementById("qArea"),
     notes: document.getElementById("qNotes"),
   };
 
@@ -142,6 +144,12 @@
     lines.push("Service: " + fields.service.value);
     if (fields.people.value) lines.push("People to serve: " + fields.people.value);
     if (fields.date.value) lines.push("Date needed: " + prettyDate(fields.date.value));
+    if (fields.frequency && fields.frequency.value) lines.push("Frequency: " + fields.frequency.value);
+    if (fields.area && fields.area.value.trim()) lines.push("Delivery area: " + fields.area.value.trim());
+    const cuisine = form.querySelector('input[name="cuisine"]:checked');
+    if (cuisine) lines.push("Cuisine: " + cuisine.value);
+    const interests = [...form.querySelectorAll('input[name="interests"]:checked')].map((i) => i.value);
+    if (interests.length) lines.push("Menu interests: " + interests.join(", "));
     if (fields.notes.value.trim()) lines.push("", "Details: " + fields.notes.value.trim());
     return lines.join("\n");
   };

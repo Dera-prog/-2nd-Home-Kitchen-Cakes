@@ -74,7 +74,7 @@
     </nav>
 
     <div class="head-actions">
-      <a class="btn btn--sm btn--solid" href="#quote">Request a quote</a>
+      <a class="btn btn--sm btn--solid" href="quote.html">Request a quote</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
         <span></span><span></span>
       </button>
@@ -87,7 +87,7 @@
     <a href="#frozen">Frozen meals</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a class="btn btn--solid" href="#quote">Request a quote</a>
+    <a class="btn btn--solid" href="quote.html">Request a quote</a>
   </div>
 </header>
 
@@ -102,7 +102,7 @@
       <h1>Quality meals. Thoughtful preparation. <em>Exceptional service.</em></h1>
       <p class="lead">2nd Home Kitchen &amp; Cakes cooks Nigerian and continental meals, pastries and desserts for organisations, institutions, events and private clients — with menus, portions and delivery schedules agreed in advance.</p>
       <div class="cta-row">
-        <a class="btn btn--solid" href="#quote">Request a quote</a>
+        <a class="btn btn--solid" href="quote.html">Request a quote</a>
         <a class="btn btn--ghost" href="#menu">View the menu <span aria-hidden="true">→</span></a>
       </div>
       <dl class="stats">
@@ -389,54 +389,18 @@
       </div>
     </div>
 
-    <form class="quote-form" id="quoteForm" novalidate>
-      <div class="field">
-        <label for="qName">Organisation or name <span aria-hidden="true">*</span></label>
-        <input id="qName" name="name" type="text" autocomplete="organization" required placeholder="e.g. Adeyemi &amp; Co. or Mrs Bello">
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="qPhone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
-          <input id="qPhone" name="phone" type="tel" autocomplete="tel" required placeholder="0803 000 0000">
-        </div>
-        <div class="field">
-          <label for="qEmail">Email</label>
-          <input id="qEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com">
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="qService">Service</label>
-          <select id="qService" name="service">
-            <option>Corporate catering</option>
-            <option>Daily staff meals</option>
-            <option>Event &amp; outdoor catering</option>
-            <option>Buffet service</option>
-            <option>Food delivery / bulk order</option>
-            <option>Prepared &amp; frozen meals</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="qPeople">People to serve</label>
-          <input id="qPeople" name="people" type="number" min="1" inputmode="numeric" placeholder="e.g. 60">
-        </div>
-      </div>
-      <div class="field">
-        <label for="qDate">Date needed</label>
-        <input id="qDate" name="date" type="date">
-      </div>
-      <div class="field field--wide">
-        <label for="qNotes">What do you have in mind?</label>
-        <textarea id="qNotes" name="notes" rows="4" placeholder="Menu ideas, dietary needs, delivery area, frequency…"></textarea>
-      </div>
-
-      <div class="form-actions">
-        <button class="btn btn--solid btn--full" type="button" id="waSend">Send on WhatsApp</button>
-        <button class="btn btn--ghost btn--full" type="button" id="mailSend">Send by email</button>
-      </div>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      <p class="micro">Nothing is stored on this website. Your details open in your messaging app or email client, ready to send.</p>
-    </form>
+    <div class="quote-cta">
+      <p class="eyebrow"><span class="rule"></span> Menu planner</p>
+      <h3>Build your brief in about two minutes.</h3>
+      <p>Choose your service, headcount, date, cuisine and menu interests on one page — then send the finished brief to our kitchen.</p>
+      <ul class="plan-list">
+        <li>Service, headcount, date and frequency</li>
+        <li>Cuisine and the menu sections you want</li>
+        <li>Delivery area and dietary requirements</li>
+      </ul>
+      <a class="btn btn--solid btn--full" href="quote.html">Plan your menu <span aria-hidden="true">→</span></a>
+      <p class="micro">You review the message before it sends. Nothing is stored on this website.</p>
+    </div>
   </div>
 </section>
 
@@ -507,7 +471,7 @@
       <a href="#packages">Packages</a>
       <a href="#frozen">Frozen meals</a>
       <a href="#about">About us</a>
-      <a href="#quote">Request a quote</a>
+      <a href="quote.html">Request a quote</a>
     </nav>
     <div class="foot-contact">
       <a href="tel:+2348035734487">+234 803 573 4487</a>
