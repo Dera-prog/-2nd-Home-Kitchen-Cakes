@@ -24,21 +24,22 @@ Repository: https://github.com/Dera-prog/-2nd-Home-Kitchen-Cakes
 
 ## What's on the site
 
-| Section | Anchor | Content |
-| --- | --- | --- |
-| Hero | `#top` | Positioning statement, headline, CTAs, quick stats (18+ years, 1,000-meal daily capacity, Alimosho base) |
-| Ticker | — | Scrolling strip of service names (decorative, hidden from screen readers) |
-| About | `#about` | Company story, registration context, four-part philosophy (quality, consistency, flexibility, hospitality) |
-| Services | `#services` | Six service cards: corporate catering, daily staff meals, event & outdoor catering, buffet, delivery & bulk orders, prepared & frozen meals |
-| Menu | `#menu` | Breakfast, lunch packages, Nigerian cuisine, dinner, small chops and desserts; opens the printed menu in a lightbox |
-| Packages | `#packages` | Five sample corporate packages, including a custom option |
-| Frozen meals | `#frozen` | Portioned ready-to-heat meals, storage and reheating guidance |
-| Capacity & commitment | `#capacity` | 1,000 meals/day with stated caveats, Lagos coverage, service commitments |
-| Quote | `#quote` | Three-step process and a panel linking to the menu planner page |
-| Contact | `#contact` | Phone, email, address with Google Maps link, chief executive, CAC certificate summary |
-| Footer | — | Brand, quick links, contact details, copyright year (set at runtime) |
+The site has eight pages. The home page is an overview; the primary navigation opens a dedicated page for each area.
 
-Every "Request a quote" button on the home page opens **`quote.html`**, a second page where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
+| Page | File | Content |
+| --- | --- | --- |
+| Home | `index.html` | Hero with quick stats, about summary, six services, menu summary, packages, frozen meals, capacity and commitment, quote panel and contact details |
+| Services | `services.html` | The six services in detail: who each suits, what is planned (headcount, menu, portions, delivery, budget) and a link to the planner |
+| Menu | `menu.html` | Full menu — breakfast, lunch packages, Nigerian cuisine, dinner, small chops, pastries, cakes and desserts — with the printed menu lightbox |
+| Packages | `packages.html` | Five sample corporate packages, plus the six inputs that shape every quotation |
+| Frozen meals | `frozen-meals.html` | Portioned ready-to-heat meals, who they suit, and how ordering and storage guidance work |
+| About | `about.html` | Company story and philosophy, capacity and coverage, service commitment and the CAC registration card |
+| Contact | `contact.html` | Phone, WhatsApp, email, address with Google Maps link, chief executive, CAC card and "three details that speed up a quote" |
+| Menu planner | `quote.html` | The form visitors fill in to build and send a catering brief |
+
+Every page shares the same header, navigation and footer. The current page is marked with `aria-current="page"` in the navigation.
+
+Every "Request a quote" button opens **`quote.html`**, where the visitor builds a detailed menu brief and sends it via WhatsApp or email:
 
 | Section | Content |
 | --- | --- |
@@ -49,7 +50,7 @@ Every "Request a quote" button on the home page opens **`quote.html`**, a second
 
 The planner repeats the header, navigation, footer, phone and email, and links back to the main page.
 
-A floating WhatsApp button and a skip-to-content link are present on the home page; the planner page has the skip link and direct phone/email links instead.
+Every page begins with a skip-to-content link. A floating WhatsApp button appears on the home page and the four service pages; the planner and contact pages leave it out because their direct phone, WhatsApp and email links are already on screen.
 
 ---
 
@@ -59,6 +60,12 @@ A floating WhatsApp button and a skip-to-content link are present on the home pa
 .
 ├── web/                          # the published site — this is the deployable output
 │   ├── index.html                # home page: markup, metadata, JSON-LD
+│   ├── services.html             # services detail page
+│   ├── menu.html                 # full menu + printed menu lightbox
+│   ├── packages.html             # sample corporate packages
+│   ├── frozen-meals.html         # prepared & frozen meals
+│   ├── about.html                # company story, capacity, CAC registration
+│   ├── contact.html              # direct contact details and address
 │   ├── quote.html                # menu planner page with the brief form
 │   └── assets/
 │       ├── styles.css            # design tokens + all component styles
@@ -102,7 +109,9 @@ No install, no compile, no watch mode. Edit a file and refresh.
 
 ### Content
 
-Most copy is plain markup in `web/index.html` — headlines, service descriptions, menu items, package blurbs and contact details. The form copy lives in `web/quote.html`. There is no CMS and no data file; edit the HTML and commit.
+Copy is plain markup in each page file — `index.html` for the overview, one file per detail page. The form copy lives in `web/quote.html`. There is no CMS and no data file; edit the HTML and commit.
+
+Each page repeats the header and footer by hand, so a navigation change must be made on every page. There is no templating step by design (the site has no build).
 
 ### Contact details appear in several places
 
@@ -110,14 +119,14 @@ Change these **together**, or the site will show inconsistent information:
 
 | Detail | Locations |
 | --- | --- |
-| Phone / WhatsApp | header CTAs are anchors only; the number itself appears in the home contact list, quote panel, planner page, footer, WhatsApp FAB (`wa.me` link), JSON-LD `telephone`, and `PHONE` in `web/assets/app.js` |
-| Email | home contact list, quote panel, planner page, footer, JSON-LD `email`, and `EMAIL` in `web/assets/app.js` |
-| Address | contact section, footer, JSON-LD `address` |
+| Phone / WhatsApp | the number appears in the header CTA label area only as a link, the home contact list, quote panel, planner page, contact page, footer of every page, WhatsApp FAB (`wa.me` link), JSON-LD `telephone`, and `PHONE` in `web/assets/app.js` |
+| Email | home contact list, quote panel, planner and contact pages, footer of every page, JSON-LD `email`, and `EMAIL` in `web/assets/app.js` |
+| Address | home contact section, contact page, about page, footer of every page, JSON-LD `address` |
 
 Find them all at once with:
 
 ```bash
-grep -n "8035734487\|nwogucynthia24\|Akindele" web/index.html web/quote.html web/assets/app.js
+grep -rn "8035734487\|nwogucynthia24\|Akindele" web/
 ```
 
 ### Brand and design tokens
@@ -195,11 +204,11 @@ Promote work by merging `staging` into `main`; both branches currently track the
 
 ## Accessibility and SEO
 
-- Semantic landmarks (`header`, `nav`, `main`, `footer`), a skip link, labelled form controls, `aria-live` status messages, an accessible `<dialog>` lightbox and a mobile menu with `aria-expanded` state.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), a skip link on every page, labelled form controls, `aria-live` status messages, an accessible `<dialog>` lightbox and a mobile menu with `aria-expanded` state. The current page is marked with `aria-current="page"` in both the desktop and mobile navigation.
 - Visible focus rings (`:focus-visible`) and a `prefers-reduced-motion` path that disables smooth scrolling; animation is CSS-only and reveal effects also work with JavaScript disabled.
 - Colour pairs (burgundy on cream, cream on burgundy) are chosen for contrast; muted body text is darker than the background by a wide margin.
 - Metadata: descriptive `<title>` and meta description, Open Graph and Twitter card tags, theme colour, SVG favicon, and a `FoodEstablishment` JSON-LD block with telephone, email, founder, address, cuisines and CAC credential.
-- Both pages have their own canonical link and Open Graph tags; the canonical link, `og:url` and social image use absolute URLs pointing at the Vercel production domain (`/` and `/quote.html`). Update them together if the primary domain changes.
+- Every page has its own canonical link and Open Graph tags; the canonical link, `og:url` and social image use absolute URLs pointing at the Vercel production domain (for example `/services.html`). Update them together if the primary domain changes.
 - Images use descriptive alt text; the ticker and decorative SVG icons are hidden from assistive technology.
 
 ---
