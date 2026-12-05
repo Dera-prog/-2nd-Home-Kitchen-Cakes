@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
-<body>
+<body class="order-page-body">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head" id="siteHead">
@@ -69,232 +69,457 @@
 </header>
 
 <main id="main">
-<section class="section planner-page" id="order">
+<section class="section order-page" id="order">
   <div class="wrap">
     <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
 
-    <div class="quote-card reveal">
-      <div class="quote-intro">
-        <p class="eyebrow eyebrow--light"><span class="rule"></span> Order online</p>
-        <h1>Place your order.</h1>
-        <p>Choose dishes and quantities, add your delivery details, and send the order to our kitchen on WhatsApp. We confirm availability, total price and delivery time before any payment.</p>
+    <header class="order-head reveal">
+      <p class="eyebrow eyebrow--light"><span class="rule"></span> Order online</p>
+      <h1>Place your order.</h1>
+      <p>Tap the dishes you want, set the quantities, then review your order before sending it to our kitchen on WhatsApp. We confirm availability, total price and delivery time before any payment.</p>
+      <p class="order-head-contact">Prefer to talk it through? <a href="tel:+2348025239338">+234 802 523 9338</a></p>
+    </header>
 
-        <ol class="steps">
-          <li><span>1</span><div><strong>Build your order</strong>Pick the dishes you want and how many of each.</div></li>
-          <li><span>2</span><div><strong>Send it on WhatsApp</strong>Your order opens ready to send, with a reference number.</div></li>
-          <li><span>3</span><div><strong>Confirm and pay</strong>We confirm price, delivery and payment details with you.</div></li>
-        </ol>
+    <form id="orderForm" novalidate>
+      <div class="order-step" id="orderStepMenu">
+        <div class="order-layout">
+          <div class="order-menu">
+            <nav class="order-chips" aria-label="Jump to a menu section">
+              <a class="order-chip" href="#sec-breakfast" aria-current="true">Breakfast</a>
+              <a class="order-chip" href="#sec-rice" aria-current="false">Rice &amp; mains</a>
+              <a class="order-chip" href="#sec-soups" aria-current="false">Soups &amp; swallow</a>
+              <a class="order-chip" href="#sec-dinner" aria-current="false">Dinner</a>
+              <a class="order-chip" href="#sec-small-chops" aria-current="false">Small chops</a>
+              <a class="order-chip" href="#sec-cakes" aria-current="false">Cakes</a>
+            </nav>
 
-        <div class="quote-direct">
-          <a href="tel:+2348025239338">+234 802 523 9338</a>
-          <a href="mailto:nwogucynthia24@gmail.com">nwogucynthia24@gmail.com</a>
+            <section class="menu-section" id="sec-breakfast">
+              <h2>Breakfast</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="English breakfast (eggs, sausages, toast and baked beans)">
+                  <h3 class="dish-name">English breakfast — eggs, sausages, toast and baked beans</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add English breakfast">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove English breakfast">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one English breakfast">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Nigerian breakfast (pap, akara, yam and egg sauce)">
+                  <h3 class="dish-name">Nigerian breakfast — pap, akara, yam and egg sauce</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add Nigerian breakfast">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove Nigerian breakfast">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one Nigerian breakfast">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-section" id="sec-rice">
+              <h2>Rice &amp; mains</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="Jollof rice with grilled chicken and plantain">
+                  <h3 class="dish-name">Jollof rice with grilled chicken and plantain</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add jollof rice">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove jollof rice">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one jollof rice">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Fried rice with assorted protein">
+                  <h3 class="dish-name">Fried rice with assorted protein</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add fried rice">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove fried rice">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one fried rice">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Chicken wrap with grilled chicken and vegetables">
+                  <h3 class="dish-name">Chicken wrap with grilled chicken and vegetables</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add chicken wrap">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove chicken wrap">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one chicken wrap">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Coconut rice with fish or chicken">
+                  <h3 class="dish-name">Coconut rice with fish or chicken</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add coconut rice">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove coconut rice">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one coconut rice">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Ofada rice with ayamase">
+                  <h3 class="dish-name">Ofada rice with ayamase</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add ofada rice">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove ofada rice">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one ofada rice">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-section" id="sec-soups">
+              <h2>Soups &amp; swallow</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="Egusi soup">
+                  <h3 class="dish-name">Egusi soup</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add egusi soup">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove egusi soup">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one egusi soup">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Efo riro">
+                  <h3 class="dish-name">Efo riro</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add efo riro">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove efo riro">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one efo riro">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Ogbono soup">
+                  <h3 class="dish-name">Ogbono soup</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add ogbono soup">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove ogbono soup">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one ogbono soup">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Pepper soup with assorted meats">
+                  <h3 class="dish-name">Pepper soup with assorted meats</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add pepper soup">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove pepper soup">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one pepper soup">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Catfish pepper soup">
+                  <h3 class="dish-name">Catfish pepper soup</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add catfish pepper soup">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove catfish pepper soup">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one catfish pepper soup">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Native rice">
+                  <h3 class="dish-name">Native rice</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add native rice">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove native rice">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one native rice">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Pounded yam">
+                  <h3 class="dish-name">Pounded yam</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add pounded yam">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove pounded yam">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one pounded yam">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Amala">
+                  <h3 class="dish-name">Amala</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add amala">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove amala">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one amala">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Eba">
+                  <h3 class="dish-name">Eba</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add eba">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove eba">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one eba">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Semovita">
+                  <h3 class="dish-name">Semovita</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add semovita">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove semovita">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one semovita">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-section" id="sec-dinner">
+              <h2>Dinner</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="Grilled chicken with seasoned potatoes">
+                  <h3 class="dish-name">Grilled chicken with seasoned potatoes</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add grilled chicken">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove grilled chicken">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one grilled chicken">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Stir-fried noodles with vegetables and protein">
+                  <h3 class="dish-name">Stir-fried noodles with vegetables and protein</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add stir-fried noodles">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove stir-fried noodles">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one stir-fried noodles">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Grilled fish with accompanying sides">
+                  <h3 class="dish-name">Grilled fish with accompanying sides</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add grilled fish">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove grilled fish">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one grilled fish">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-section" id="sec-small-chops">
+              <h2>Small chops &amp; pastries</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="Small chops box (puff-puff, spring rolls, samosas, peppered chicken and grilled fish)">
+                  <h3 class="dish-name">Small chops box — puff-puff, spring rolls, samosas, peppered chicken and grilled fish</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add small chops box">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove small chops box">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one small chops box">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Party platter (puff-puff, spring rolls, fries and peppered chicken)">
+                  <h3 class="dish-name">Party platter — puff-puff, spring rolls, fries and peppered chicken</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add party platter">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove party platter">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one party platter">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Puff-puff">
+                  <h3 class="dish-name">Puff-puff</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add puff-puff">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove puff-puff">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one puff-puff">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Spring rolls">
+                  <h3 class="dish-name">Spring rolls</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add spring rolls">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove spring rolls">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one spring roll">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Samosas">
+                  <h3 class="dish-name">Samosas</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add samosas">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove samosas">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one samosa">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Meat pie">
+                  <h3 class="dish-name">Meat pie</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add meat pie">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove meat pie">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one meat pie">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-section" id="sec-cakes">
+              <h2>Cakes &amp; desserts</h2>
+              <div class="dish-grid">
+                <article class="dish-card" data-name="Celebration cake">
+                  <h3 class="dish-name">Celebration cake — add size, flavour and message in the notes</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add celebration cake">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove celebration cake">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one celebration cake">+</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="dish-card" data-name="Pastries and desserts selection">
+                  <h3 class="dish-name">Pastries and desserts selection</h3>
+                  <div class="dish-actions">
+                    <button class="dish-add" type="button" aria-label="Add pastries and desserts selection">Add</button>
+                    <div class="dish-stepper" hidden>
+                      <button class="step-btn" type="button" data-step="-1" aria-label="Remove pastries and desserts selection">−</button>
+                      <span class="step-count">1</span>
+                      <button class="step-btn" type="button" data-step="1" aria-label="Add one pastries and desserts selection">+</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <p class="micro order-frozen">Weekly and monthly frozen meal packs are arranged separately — <a href="frozen-meals.html">see frozen meals</a>.</p>
+          </div>
+
+          <aside class="order-panel" aria-label="Order summary">
+            <div class="order-panel-inner">
+              <h2>Your order</h2>
+              <p class="order-panel-count"><span id="orderCount">0</span> <span id="orderCountLabel">items selected</span></p>
+              <ul class="order-panel-list" id="orderSummaryList"><li class="order-empty">No dishes selected yet.</li></ul>
+              <p class="micro">Total price is confirmed by the kitchen before payment.</p>
+              <button class="btn btn--solid btn--full" type="button" id="reviewOrderPanel" disabled>Review order</button>
+            </div>
+          </aside>
         </div>
       </div>
 
-      <form class="quote-form order-form" id="orderForm" novalidate>
-        <h2 class="form-title">Your order</h2>
-        <p class="form-sub">Fields marked <span aria-hidden="true">*</span> are required. Prices are confirmed after the order is received — nothing is charged online.</p>
+      <div class="order-step order-review" id="orderStepReview" hidden>
+        <div class="order-review-inner">
+          <button class="back-link review-back" type="button" id="reviewBack"><span aria-hidden="true">←</span> Back to menu</button>
 
-        <h3 class="form-section">Choose dishes</h3>
+          <div class="review-card">
+            <div class="review-summary">
+              <p class="eyebrow"><span class="rule"></span> Step 2 of 2</p>
+              <h2>Review your order</h2>
+              <ul class="review-items" id="reviewItems"></ul>
+              <p class="order-total"><span id="reviewCount">0</span> <span id="reviewCountLabel">items selected</span></p>
+              <p class="micro">Total price is confirmed by the kitchen before payment.</p>
+            </div>
 
-        <div class="order-groups">
-          <fieldset class="order-group">
-            <legend>Breakfast</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="English breakfast (eggs, sausages, toast and baked beans)"><span>English breakfast — eggs, sausages, toast and baked beans</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of English breakfast">
+            <div class="review-details">
+              <h2>Delivery details</h2>
+              <p class="form-sub">Fields marked <span aria-hidden="true">*</span> are required. Add a date and time if the order is for a specific day.</p>
+
+              <div class="review-fields">
+                <div class="field">
+                  <label for="oName">Name <span aria-hidden="true">*</span></label>
+                  <input id="oName" name="name" type="text" autocomplete="name" required placeholder="Your name" aria-describedby="oNameError">
+                  <p class="field-error" id="oNameError" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="oPhone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                  <input id="oPhone" name="phone" type="tel" autocomplete="tel" required placeholder="0803 000 0000" aria-describedby="oPhoneError">
+                  <p class="field-error" id="oPhoneError" role="alert" hidden></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="oAddress">Delivery address or area <span aria-hidden="true">*</span></label>
+                  <input id="oAddress" name="address" type="text" autocomplete="street-address" required placeholder="e.g. 12 Admiralty Way, Lekki Phase 1" aria-describedby="oAddressError">
+                  <p class="field-error" id="oAddressError" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="oEmail">Email <span class="field-opt">(optional)</span></label>
+                  <input id="oEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="oEmailError">
+                  <p class="field-error" id="oEmailError" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="oDate">Date needed <span class="field-opt">(optional)</span></label>
+                  <input id="oDate" name="date" type="date">
+                </div>
+                <div class="field field--wide">
+                  <label for="oTime">Preferred delivery time <span class="field-opt">(optional)</span></label>
+                  <input id="oTime" name="time" type="text" placeholder="e.g. 11:30, or afternoon">
+                </div>
+                <div class="field field--wide">
+                  <label for="oNotes">Swallow choices, cake details, dietary needs or anything else</label>
+                  <textarea id="oNotes" name="notes" rows="4" placeholder="e.g. pounded yam with the egusi, vanilla cake for 20 with 'Happy Birthday Ada', two vegetarian portions…"></textarea>
+                </div>
               </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Nigerian breakfast (pap, akara, yam and egg sauce)"><span>Nigerian breakfast — pap, akara, yam and egg sauce</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of Nigerian breakfast">
+
+              <div class="review-actions">
+                <button class="btn btn--solid btn--full" type="button" id="waOrder">Send order on WhatsApp</button>
+                <p class="order-alt">Prefer email? <button class="text-link" type="button" id="mailOrder">Send order by email</button></p>
+                <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+                <p class="micro">Nothing is stored on this website. Your order opens in WhatsApp or your email app, ready to send. Payment is arranged with the kitchen after confirmation.</p>
+                <noscript><p class="micro">This order form needs JavaScript. You can also call or WhatsApp us on <a href="tel:+2348025239338">+234 802 523 9338</a>.</p></noscript>
               </div>
             </div>
-          </fieldset>
-
-          <fieldset class="order-group">
-            <legend>Rice &amp; mains</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Jollof rice with grilled chicken and plantain"><span>Jollof rice with grilled chicken and plantain</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of jollof rice with grilled chicken and plantain">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Fried rice with assorted protein"><span>Fried rice with assorted protein</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of fried rice with assorted protein">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Chicken wrap with grilled chicken and vegetables"><span>Chicken wrap with grilled chicken and vegetables</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of chicken wrap with grilled chicken and vegetables">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Coconut rice with fish or chicken"><span>Coconut rice with fish or chicken</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of coconut rice with fish or chicken">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Ofada rice with ayamase"><span>Ofada rice with ayamase</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of ofada rice with ayamase">
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="order-group">
-            <legend>Soups &amp; swallow</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Egusi soup"><span>Egusi soup</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of egusi soup">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Efo riro"><span>Efo riro</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of efo riro">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Ogbono soup"><span>Ogbono soup</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of ogbono soup">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Pepper soup with assorted meats"><span>Pepper soup with assorted meats</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pepper soup with assorted meats">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Catfish pepper soup"><span>Catfish pepper soup</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of catfish pepper soup">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Native rice"><span>Native rice</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of native rice">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Pounded yam"><span>Pounded yam</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pounded yam">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Amala"><span>Amala</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of amala">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Eba"><span>Eba</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of eba">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Semovita"><span>Semovita</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of semovita">
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="order-group">
-            <legend>Dinner</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Grilled chicken with seasoned potatoes"><span>Grilled chicken with seasoned potatoes</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of grilled chicken with seasoned potatoes">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Stir-fried noodles with vegetables and protein"><span>Stir-fried noodles with vegetables and protein</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of stir-fried noodles">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Grilled fish with accompanying sides"><span>Grilled fish with accompanying sides</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of grilled fish with sides">
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="order-group">
-            <legend>Small chops &amp; pastries</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Small chops box (puff-puff, spring rolls, samosas, peppered chicken and grilled fish)"><span>Small chops box — puff-puff, spring rolls, samosas, peppered chicken and grilled fish</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of small chops box">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Party platter (puff-puff, spring rolls, fries and peppered chicken)"><span>Party platter — puff-puff, spring rolls, fries and peppered chicken</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of party platter">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Puff-puff"><span>Puff-puff</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of puff-puff">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Spring rolls"><span>Spring rolls</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of spring rolls">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Samosas"><span>Samosas</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of samosas">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Meat pie"><span>Meat pie</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of meat pie">
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="order-group">
-            <legend>Cakes &amp; desserts</legend>
-            <div class="order-items">
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Celebration cake"><span>Celebration cake — add size, flavour and message in the notes</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of celebration cakes">
-              </div>
-              <div class="order-item">
-                <label class="order-check"><input type="checkbox" name="item" value="Pastries and desserts selection"><span>Pastries and desserts selection</span></label>
-                <input class="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity of pastry and dessert selections">
-              </div>
-            </div>
-          </fieldset>
+          </div>
         </div>
+      </div>
+    </form>
 
-        <p class="micro order-frozen">Weekly and monthly frozen meal packs are arranged separately — <a href="frozen-meals.html">see frozen meals</a>.</p>
-
-        <h3 class="form-section">Delivery details</h3>
-
-        <div class="field">
-          <label for="oName">Name <span aria-hidden="true">*</span></label>
-          <input id="oName" name="name" type="text" autocomplete="name" required placeholder="Your name">
-        </div>
-        <div class="field">
-          <label for="oPhone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
-          <input id="oPhone" name="phone" type="tel" autocomplete="tel" required placeholder="0803 000 0000">
-        </div>
-        <div class="field field--wide">
-          <label for="oAddress">Delivery address or area <span aria-hidden="true">*</span></label>
-          <input id="oAddress" name="address" type="text" autocomplete="street-address" required placeholder="e.g. 12 Admiralty Way, Lekki Phase 1">
-        </div>
-        <div class="field">
-          <label for="oEmail">Email</label>
-          <input id="oEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label for="oDate">Date needed</label>
-          <input id="oDate" name="date" type="date">
-        </div>
-        <div class="field field--wide">
-          <label for="oTime">Preferred delivery time</label>
-          <input id="oTime" name="time" type="text" placeholder="e.g. 11:30, or afternoon">
-        </div>
-        <div class="field field--wide">
-          <label for="oNotes">Swallow choices, cake details, dietary needs or anything else</label>
-          <textarea id="oNotes" name="notes" rows="4" placeholder="e.g. pounded yam with the egusi, vanilla cake for 20 with 'Happy Birthday Ada', two vegetarian portions…"></textarea>
-        </div>
-
-        <div class="order-summary">
-          <h3>Order summary</h3>
-          <ul id="orderSummaryList"><li class="order-empty">No dishes selected yet.</li></ul>
-          <p class="order-total"><span id="orderCount">0</span> <span id="orderCountLabel">items selected</span></p>
-          <p class="micro">Total price is confirmed by the kitchen before payment.</p>
-        </div>
-
-        <div class="form-actions">
-          <button class="btn btn--solid btn--full" type="button" id="waOrder">Send order on WhatsApp</button>
-          <button class="btn btn--ghost btn--full" type="button" id="mailOrder">Send order by email</button>
-        </div>
-        <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
-        <p class="micro">Nothing is stored on this website. Your order opens in WhatsApp or your email app, ready to send. Payment is arranged with the kitchen after confirmation.</p>
-        <noscript><p class="micro">This order form needs JavaScript. You can also call or WhatsApp us on <a href="tel:+2348025239338">+234 802 523 9338</a>.</p></noscript>
-      </form>
+    <div class="order-bar" id="orderBar">
+      <p class="order-bar-count"><span id="barCount">0</span> <span id="barLabel">items selected</span></p>
+      <button class="btn btn--solid" type="button" id="reviewOrderBar" disabled>Review order</button>
     </div>
   </div>
 </section>

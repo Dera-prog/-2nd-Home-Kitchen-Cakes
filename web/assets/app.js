@@ -138,15 +138,14 @@ const SUPABASE = {
     return url.href;
   };
 
-  /* Order page -> WhatsApp or email */
+  /* Order page: tap-to-select menu, review step, WhatsApp or email */
   (() => {
     const orderForm = document.getElementById("orderForm");
     if (!orderForm) return;
 
+    const stepMenu = document.getElementById("orderStepMenu");
+    const stepReview = document.getElementById("orderStepReview");
     const statusEl = document.getElementById("orderStatus");
-    const listEl = document.getElementById("orderSummaryList");
-    const countEl = document.getElementById("orderCount");
-    const countLabelEl = document.getElementById("orderCountLabel");
     const fields = {
       name: document.getElementById("oName"),
       phone: document.getElementById("oPhone"),
@@ -155,6 +154,32 @@ const SUPABASE = {
       date: document.getElementById("oDate"),
       time: document.getElementById("oTime"),
       notes: document.getElementById("oNotes"),
+    };
+    const fieldErrors = {
+      name: document.getElementById("oNameError"),
+      phone: document.getElementById("oPhoneError"),
+      email: document.getElementById("oEmailError"),
+      address: document.getElementById("oAddressError"),
+    };
+    const cards = [...orderForm.querySelectorAll(".dish-card")];
+    const selection = new Map();
+    const MAX_QTY = 99;
+
+    const countEl = document.getElementById("orderCount");
+    const countLabelEl = document.getElementById("orderCountLabel");
+    const summaryListEl = document.getElementById("orderSummaryList");
+    const barCountEl = document.getElementById("barCount");
+    const barLabelEl = document.getElementById("barLabel");
+    const reviewItemsEl = document.getElementById("reviewItems");
+    const reviewCountEl = document.getElementById("reviewCount");
+    const reviewCountLabelEl = document.getElementById("reviewCountLabel");
+    const reviewButtons = [
+      document.getElementById("reviewOrderPanel"),
+      document.getElementById("reviewOrderBar"),
+    ].filter(Boolean);
+
+    const setCountLabel = (el, total) => {
+      if (el) el.textContent = total === 1 ? "item selected" : "items selected";
     };
 
     const prettyDate = (iso) => {
@@ -167,34 +192,12 @@ const SUPABASE = {
       });
     };
 
-    const selectedItems = () =>
-      [...orderForm.querySelectorAll('input[name="item"]:checked')].map((cb) => {
-        const qtyEl = cb.closest(".order-item").querySelector(".qty");
-        const raw = parseInt(qtyEl.value, 10) || 1;
-        const qty = Math.max(1, Math.min(99, raw));
-        if (qtyEl.value !== String(qty)) qtyEl.value = String(qty);
-        return { name: cb.value, qty };
-      });
+    const items = () =>
+      cards
+        .filter((card) => selection.has(card.dataset.name))
+        .map((card) => ({ name: card.dataset.name, qty: selection.get(card.dataset.name) }));
 
-    const render = () => {
-      const items = selectedItems();
-      listEl.textContent = "";
-      if (!items.length) {
-        const li = document.createElement("li");
-        li.className = "order-empty";
-        li.textContent = "No dishes selected yet.";
-        listEl.appendChild(li);
-      } else {
-        items.forEach((it) => {
-          const li = document.createElement("li");
-          li.textContent = it.qty + " × " + it.name;
-          listEl.appendChild(li);
-        });
-      }
-      const total = items.reduce((n, it) => n + it.qty, 0);
-      countEl.textContent = total;
-      if (countLabelEl) countLabelEl.textContent = total === 1 ? "item selected" : "items selected";
-    };
+    const totalItems = () => items().reduce((n, it) => n + it.qty, 0);
 
     const orderRef = () => {
       const d = new Date();
@@ -205,45 +208,182 @@ const SUPABASE = {
       return "2HK-" + stamp + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
     };
 
-    const validate = () => {
-      let firstBad = null;
-      let reason = "";
-      [
-        [fields.name, "Please add your name."],
-        [fields.phone, "Please add a phone number so we can confirm your order."],
-        [fields.address, "Please add the delivery address or area."],
-      ].forEach(([el, message]) => {
-        const bad = !el.value.trim();
-        el.classList.toggle("is-bad", bad);
-        el.setAttribute("aria-invalid", String(bad));
-        if (bad && !firstBad) {
-          firstBad = el;
-          reason = message;
+    const fillList = (list, chosen) => {
+      list.textContent = "";
+      if (!chosen.length) {
+        const li = document.createElement("li");
+        li.className = "order-empty";
+        li.textContent = "No dishes selected yet.";
+        list.appendChild(li);
+        return;
+      }
+      chosen.forEach((it) => {
+        const li = document.createElement("li");
+        const qtyEl = document.createElement("span");
+        qtyEl.className = "summary-qty";
+        qtyEl.textContent = it.qty + " ×";
+        const nameEl = document.createElement("span");
+        nameEl.textContent = it.name;
+        li.append(qtyEl, document.createTextNode(" "), nameEl);
+        list.appendChild(li);
+      });
+    };
+
+    const render = () => {
+      cards.forEach((card) => {
+        const qty = selection.get(card.dataset.name) || 0;
+        card.classList.toggle("is-selected", qty > 0);
+        card.querySelector(".dish-add").hidden = qty > 0;
+        const stepper = card.querySelector(".dish-stepper");
+        stepper.hidden = qty === 0;
+        if (qty > 0) {
+          card.querySelector(".step-count").textContent = qty;
+          stepper.querySelector('[data-step="-1"]').setAttribute(
+            "aria-label",
+            qty === 1
+              ? "Remove " + card.dataset.name + " from your order"
+              : "Remove one " + card.dataset.name
+          );
         }
       });
 
-      if (fields.email.value.trim()) {
-        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim());
-        fields.email.classList.toggle("is-bad", !ok);
-        fields.email.setAttribute("aria-invalid", String(!ok));
-        if (!ok && !firstBad) {
-          firstBad = fields.email;
-          reason = "That email address doesn't look right. Please check it, or leave it blank.";
-        }
-      } else {
-        fields.email.classList.remove("is-bad");
-        fields.email.setAttribute("aria-invalid", "false");
-      }
+      const chosen = items();
+      const total = chosen.reduce((n, it) => n + it.qty, 0);
 
-      if (!selectedItems().length && !firstBad) {
+      fillList(summaryListEl, chosen);
+      fillList(reviewItemsEl, chosen);
+
+      countEl.textContent = total;
+      setCountLabel(countLabelEl, total);
+      barCountEl.textContent = total;
+      setCountLabel(barLabelEl, total);
+      reviewCountEl.textContent = total;
+      setCountLabel(reviewCountLabelEl, total);
+
+      reviewButtons.forEach((btn) => {
+        btn.disabled = total === 0;
+      });
+    };
+
+    const setQty = (name, qty) => {
+      if (qty <= 0) selection.delete(name);
+      else selection.set(name, Math.min(MAX_QTY, qty));
+      render();
+    };
+
+    const addDish = (card) => {
+      const name = card.dataset.name;
+      if (!selection.has(name)) selection.set(name, 1);
+      render();
+    };
+
+    orderForm.addEventListener("click", (event) => {
+      const card = event.target.closest(".dish-card");
+      if (!card) return;
+      const name = card.dataset.name;
+      const stepBtn = event.target.closest(".step-btn");
+      if (stepBtn) {
+        setQty(name, (selection.get(name) || 0) + Number(stepBtn.dataset.step));
+        return;
+      }
+      if (event.target.closest(".dish-add") || !selection.has(name)) addDish(card);
+    });
+
+    const chips = [...document.querySelectorAll(".order-chip")];
+    const sections = [...document.querySelectorAll(".menu-section")];
+
+    const setActiveChip = (id) => {
+      chips.forEach((chip) => {
+        chip.setAttribute("aria-current", String(chip.getAttribute("href") === "#" + id));
+      });
+    };
+
+    const updateChips = () => {
+      let active = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 160) active = section;
+      });
+      if (active) setActiveChip(active.id);
+    };
+
+    window.addEventListener("scroll", updateChips, { passive: true });
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => setActiveChip(chip.getAttribute("href").slice(1)))
+    );
+    updateChips();
+
+    const goToTop = (el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+
+    const showReview = () => {
+      if (!totalItems()) return;
+      stepMenu.hidden = true;
+      stepReview.hidden = false;
+      document.body.classList.add("order-reviewing");
+      render();
+      goToTop(stepReview);
+      const heading = stepReview.querySelector("h2");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    };
+
+    const showMenu = () => {
+      stepReview.hidden = true;
+      stepMenu.hidden = false;
+      document.body.classList.remove("order-reviewing");
+      goToTop(stepMenu);
+      if (chips[0]) chips[0].focus({ preventScroll: true });
+    };
+
+    reviewButtons.forEach((btn) => btn.addEventListener("click", showReview));
+    document.getElementById("reviewBack").addEventListener("click", showMenu);
+
+    const setFieldError = (key, message) => {
+      const input = fields[key];
+      const error = fieldErrors[key];
+      if (!input) return;
+      input.classList.toggle("is-bad", Boolean(message));
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+      if (error) {
+        error.textContent = message || "";
+        error.hidden = !message;
+      }
+    };
+
+    const validate = () => {
+      let firstBad = null;
+
+      [
+        ["name", "Please add your name."],
+        ["phone", "Please add a phone number so we can confirm your order."],
+        ["address", "Please add the delivery address or area."],
+      ].forEach(([key, message]) => {
+        const bad = !fields[key].value.trim();
+        setFieldError(key, bad ? message : "");
+        if (bad && !firstBad) firstBad = fields[key];
+      });
+
+      const email = fields.email.value.trim();
+      const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      setFieldError(
+        "email",
+        emailOk ? "" : "That email address doesn't look right. Please check it, or leave it blank."
+      );
+      if (!emailOk && !firstBad) firstBad = fields.email;
+
+      if (!totalItems()) {
         statusEl.textContent = "Choose at least one dish for your order.";
         statusEl.classList.remove("is-ok");
-        orderForm.querySelector('input[name="item"]').focus();
+        showMenu();
         return false;
       }
 
       if (firstBad) {
-        statusEl.textContent = reason;
+        statusEl.textContent = "";
         statusEl.classList.remove("is-ok");
         firstBad.focus();
         return false;
@@ -252,11 +392,11 @@ const SUPABASE = {
     };
 
     const buildOrder = () => {
-      const items = selectedItems();
+      const chosen = items();
       return {
         ref: orderRef(),
-        items,
-        count: items.reduce((n, it) => n + it.qty, 0),
+        items: chosen,
+        count: chosen.reduce((n, it) => n + it.qty, 0),
         name: fields.name.value.trim(),
         phone: fields.phone.value.trim(),
         email: fields.email.value.trim(),
@@ -316,14 +456,13 @@ const SUPABASE = {
     document.getElementById("waOrder").addEventListener("click", () => send("whatsapp"));
     document.getElementById("mailOrder").addEventListener("click", () => send("email"));
 
-    orderForm.addEventListener("input", (e) => {
-      if (e.target.classList.contains("is-bad") && e.target.value.trim()) {
-        e.target.classList.remove("is-bad");
-        e.target.setAttribute("aria-invalid", "false");
-      }
+    orderForm.addEventListener("input", (event) => {
+      Object.keys(fields).forEach((key) => {
+        if (fields[key] === event.target) setFieldError(key, "");
+      });
+      statusEl.textContent = "";
     });
-    orderForm.addEventListener("input", render);
-    orderForm.addEventListener("change", render);
+
     render();
   })();
 
