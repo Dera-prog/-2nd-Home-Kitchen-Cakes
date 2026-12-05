@@ -437,6 +437,34 @@
               </div>
             </section>
 
+            <section class="custom-request" id="sec-custom" aria-labelledby="customTitle">
+              <h2 id="customTitle">Want something that isn't listed?</h2>
+              <p class="custom-sub">Tell us the dish and how many portions. It joins your order, and we confirm the details with you.</p>
+
+              <div class="custom-box">
+                <div class="field custom-field">
+                  <label for="customName">Dish or request <span aria-hidden="true">*</span></label>
+                  <input id="customName" name="customName" type="text" maxlength="80" placeholder="e.g. Peppered snail" aria-describedby="customNameError">
+                  <p class="field-error" id="customNameError" role="alert" hidden></p>
+                </div>
+
+                <div class="custom-controls">
+                  <div class="custom-qty">
+                    <span class="custom-qty-label" id="customQtyLabel">Quantity</span>
+                    <div class="dish-stepper" role="group" aria-labelledby="customQtyLabel">
+                      <button class="step-btn" type="button" id="customMinus" aria-label="Decrease quantity" disabled>−</button>
+                      <span class="step-count" id="customQty">1</span>
+                      <button class="step-btn" type="button" id="customPlus" aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+                  <button class="btn btn--solid custom-add-btn" type="button" id="customAdd">Add to order</button>
+                </div>
+              </div>
+
+              <p class="micro custom-note">We'll confirm if we can make it</p>
+              <ul class="custom-list" id="customList" hidden></ul>
+            </section>
+
             <p class="micro order-frozen">Weekly and monthly frozen meal packs are arranged separately — <a href="frozen-meals.html">see frozen meals</a>.</p>
           </div>
 

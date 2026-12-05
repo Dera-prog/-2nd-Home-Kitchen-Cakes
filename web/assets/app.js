@@ -133,6 +133,7 @@ const SUPABASE = {
         t: order.time,
         o: order.notes,
         i: order.items.map((it) => [it.name, it.qty]),
+        x: (order.customs || []).map((it) => [it.name, it.qty]),
       })
     );
     return url.href;
@@ -163,6 +164,9 @@ const SUPABASE = {
     };
     const cards = [...orderForm.querySelectorAll(".dish-card")];
     const selection = new Map();
+    const customs = [];
+    let customSeq = 0;
+    let customQty = 1;
     const MAX_QTY = 99;
 
     const countEl = document.getElementById("orderCount");
@@ -178,6 +182,14 @@ const SUPABASE = {
       document.getElementById("reviewOrderBar"),
     ].filter(Boolean);
 
+    const customNameEl = document.getElementById("customName");
+    const customNameError = document.getElementById("customNameError");
+    const customQtyEl = document.getElementById("customQty");
+    const customMinus = document.getElementById("customMinus");
+    const customPlus = document.getElementById("customPlus");
+    const customAdd = document.getElementById("customAdd");
+    const customListEl = document.getElementById("customList");
+
     const setCountLabel = (el, total) => {
       if (el) el.textContent = total === 1 ? "item selected" : "items selected";
     };
@@ -192,12 +204,71 @@ const SUPABASE = {
       });
     };
 
-    const items = () =>
+    const menuItems = () =>
       cards
         .filter((card) => selection.has(card.dataset.name))
         .map((card) => ({ name: card.dataset.name, qty: selection.get(card.dataset.name) }));
 
+    const customItems = () => customs.map((entry) => ({ name: entry.name, qty: entry.qty }));
+
+    const items = () => [...menuItems(), ...customItems()];
+
     const totalItems = () => items().reduce((n, it) => n + it.qty, 0);
+
+    const setCustomQty = (qty) => {
+      customQty = Math.max(1, Math.min(MAX_QTY, qty));
+      customQtyEl.textContent = String(customQty);
+      customMinus.disabled = customQty <= 1;
+    };
+
+    const setCustomError = (message) => {
+      customNameEl.classList.toggle("is-bad", Boolean(message));
+      customNameEl.setAttribute("aria-invalid", message ? "true" : "false");
+      customNameError.textContent = message || "";
+      customNameError.hidden = !message;
+    };
+
+    const renderCustoms = () => {
+      customListEl.textContent = "";
+      customListEl.hidden = customs.length === 0;
+      customs.forEach((entry) => {
+        const li = document.createElement("li");
+        li.className = "custom-list-item";
+
+        const qtyEl = document.createElement("span");
+        qtyEl.className = "summary-qty";
+        qtyEl.textContent = entry.qty + " ×";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "custom-list-name";
+        nameEl.textContent = entry.name;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "custom-remove";
+        remove.dataset.customId = String(entry.id);
+        remove.setAttribute("aria-label", "Remove " + entry.name);
+        remove.textContent = "×";
+
+        li.append(qtyEl, nameEl, remove);
+        customListEl.appendChild(li);
+      });
+    };
+
+    const addCustom = () => {
+      const name = customNameEl.value.trim();
+      if (!name) {
+        setCustomError("Please name the dish or request you'd like.");
+        customNameEl.focus();
+        return;
+      }
+      customs.push({ id: ++customSeq, name: name.slice(0, 80), qty: customQty });
+      customNameEl.value = "";
+      setCustomError("");
+      setCustomQty(1);
+      render();
+      customNameEl.focus();
+    };
 
     const orderRef = () => {
       const d = new Date();
@@ -247,6 +318,8 @@ const SUPABASE = {
         }
       });
 
+      renderCustoms();
+
       const chosen = items();
       const total = chosen.reduce((n, it) => n + it.qty, 0);
 
@@ -288,6 +361,27 @@ const SUPABASE = {
       }
       if (event.target.closest(".dish-add") || !selection.has(name)) addDish(card);
     });
+
+    customMinus.addEventListener("click", () => setCustomQty(customQty - 1));
+    customPlus.addEventListener("click", () => setCustomQty(customQty + 1));
+    customAdd.addEventListener("click", addCustom);
+    customNameEl.addEventListener("input", () => {
+      if (customNameEl.value.trim()) setCustomError("");
+    });
+    customNameEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addCustom();
+      }
+    });
+    customListEl.addEventListener("click", (event) => {
+      const btn = event.target.closest(".custom-remove");
+      if (!btn) return;
+      const index = customs.findIndex((entry) => entry.id === Number(btn.dataset.customId));
+      if (index >= 0) customs.splice(index, 1);
+      render();
+    });
+    orderForm.addEventListener("submit", (event) => event.preventDefault());
 
     const chips = [...document.querySelectorAll(".order-chip")];
     const sections = [...document.querySelectorAll(".menu-section")];
@@ -392,11 +486,13 @@ const SUPABASE = {
     };
 
     const buildOrder = () => {
-      const chosen = items();
+      const chosen = menuItems();
+      const requested = customItems();
       return {
         ref: orderRef(),
         items: chosen,
-        count: chosen.reduce((n, it) => n + it.qty, 0),
+        customs: requested,
+        count: [...chosen, ...requested].reduce((n, it) => n + it.qty, 0),
         name: fields.name.value.trim(),
         phone: fields.phone.value.trim(),
         email: fields.email.value.trim(),
@@ -421,6 +517,10 @@ const SUPABASE = {
       if (order.time) lines.push("Preferred time: " + order.time);
       lines.push("", "Order:");
       order.items.forEach((it) => lines.push("• " + it.qty + " × " + it.name));
+      if (order.customs.length) {
+        lines.push("", "CUSTOM REQUESTS");
+        order.customs.forEach((it) => lines.push("• " + it.qty + " × " + it.name));
+      }
       lines.push("", "Total items: " + order.count);
       if (order.notes) lines.push("", "Notes: " + order.notes);
       lines.push("", "Please confirm availability, total price and delivery.");
@@ -431,9 +531,13 @@ const SUPABASE = {
       if (!validate()) return;
       const order = buildOrder();
       if (channel === "whatsapp") {
+        const customBlock = order.customs.length
+          ? "\n\nCUSTOM REQUESTS\n" +
+            order.customs.map((it) => "• " + it.qty + " × " + it.name).join("\n")
+          : "";
         const text =
           "New order " + order.ref + ", " + order.name + ", " + order.count +
-          " items. Tap to open the receipt:\n" + receiptUrl(order);
+          " items. Tap to open the receipt:\n" + receiptUrl(order) + customBlock;
         window.open(
           "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text),
           "_blank",
@@ -483,7 +587,10 @@ const SUPABASE = {
       }
     }
 
-    if (!order || !order.n || !Array.isArray(order.i) || !order.i.length) {
+    const menuRows = order && Array.isArray(order.i) ? order.i : [];
+    const customRows = order && Array.isArray(order.x) ? order.x : [];
+
+    if (!order || !order.n || (!menuRows.length && !customRows.length)) {
       emptyEl.hidden = false;
       return;
     }
@@ -537,7 +644,7 @@ const SUPABASE = {
 
     const list = document.getElementById("receiptItems");
     let total = 0;
-    order.i.forEach(([name, qty]) => {
+    menuRows.forEach(([name, qty]) => {
       const qtyNum = Math.max(1, parseInt(qty, 10) || 1);
       total += qtyNum;
       const li = document.createElement("li");
@@ -549,6 +656,25 @@ const SUPABASE = {
       li.append(qtyEl, nameEl);
       list.appendChild(li);
     });
+    if (!menuRows.length) document.getElementById("receiptItemsTitle").hidden = true;
+
+    if (customRows.length) {
+      const customList = document.getElementById("receiptCustoms");
+      customRows.forEach(([name, qty]) => {
+        const qtyNum = Math.max(1, parseInt(qty, 10) || 1);
+        total += qtyNum;
+        const li = document.createElement("li");
+        const qtyEl = document.createElement("span");
+        qtyEl.className = "receipt-qty";
+        qtyEl.textContent = qtyNum + " ×";
+        const nameEl = document.createElement("span");
+        nameEl.textContent = String(name);
+        li.append(qtyEl, nameEl);
+        customList.appendChild(li);
+      });
+      document.getElementById("receiptCustomsRow").hidden = false;
+    }
+
     setText("receiptCount", String(total));
 
     if (order.o) {
