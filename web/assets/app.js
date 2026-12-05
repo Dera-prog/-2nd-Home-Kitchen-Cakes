@@ -146,6 +146,7 @@ const SUPABASE = {
     const statusEl = document.getElementById("orderStatus");
     const listEl = document.getElementById("orderSummaryList");
     const countEl = document.getElementById("orderCount");
+    const countLabelEl = document.getElementById("orderCountLabel");
     const fields = {
       name: document.getElementById("oName"),
       phone: document.getElementById("oPhone"),
@@ -190,7 +191,9 @@ const SUPABASE = {
           listEl.appendChild(li);
         });
       }
-      countEl.textContent = items.reduce((n, it) => n + it.qty, 0);
+      const total = items.reduce((n, it) => n + it.qty, 0);
+      countEl.textContent = total;
+      if (countLabelEl) countLabelEl.textContent = total === 1 ? "item selected" : "items selected";
     };
 
     const orderRef = () => {
